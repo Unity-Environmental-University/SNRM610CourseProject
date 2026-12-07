@@ -1,0 +1,6 @@
+book_filename: "SNRM610CourseProject"
+language:
+  ui:
+    chapter_name: "Week "
+delete_merged_file: true
+new_session: yes

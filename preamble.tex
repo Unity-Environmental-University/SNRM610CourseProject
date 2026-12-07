@@ -1,0 +1,18 @@
+\usepackage{booktabs}
+\usepackage{amsthm}
+\makeatletter
+\def\thm@space@setup{%
+  \thm@preskip=8pt plus 2pt minus 4pt
+  \thm@postskip=\thm@preskip
+}
+\makeatother
+
+\usepackage{titlesec}
+\titleclass{\section}{top}
+\newcommand\sectionbreak{\clearpage}
+\renewcommand{\thesection}{Week \arabic{section}}
+\setcounter{secnumdepth}{1}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,urlcolor=blue, allbordercolors=blue]{hyperref}
+\raggedright
+\usepackage{longtable}
