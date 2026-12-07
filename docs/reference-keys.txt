@@ -39,6 +39,7 @@ getting-started-with-r
 PackCheckChunk
 syntax
 r-markdown
+warning-against-mindless-copy-pasting
 AaL
 choosing-your-landscape
 create-an-aoi-from-a-point
