@@ -607,6 +607,8 @@ mef_p_stats <-
     filter(Class %in% c("Mixed Forest", "Evergreen Forest")) %>%
     arrange(desc(PatchHa)) %>%
     select(ID, Class, patchID, PatchHa) # drop unnecessary columns
+# NOTE: `Mixed Forest` and `Evergreen Forest` are unique to the example. 
+# It is very likely you will want to investigate different land cover classes
 mef_p_stats
 ```
 
@@ -680,6 +682,8 @@ For example, when a specific class is given to the `get patches` function via th
 p_sr <- get_patches(lc_sr, class = 43)[[1]][[1]]
 names(p_sr) <- 'Mixed Forest'
 p_sr$`Evergreen Forest` <- get_patches(lc_sr, class = 42)[[1]][[1]]
+# NOTE: `Mixed Forest` and `Evergreen Forest` are unique to the example. 
+# It is very likely you will want to investigate different land cover classes
 
 ggplot() + theme_void(18) + 
   geom_spatraster(data = p_sr,
@@ -687,6 +691,7 @@ ggplot() + theme_void(18) +
                   show.legend = F) +
   geom_sf(data = aoi_sf, fill = NA, size = 2) + 
   coord_sf(crs = 3857, 
+# NOTE: unique values specific to this example!
        xlim = c(-7826022, -7816011), 
        ylim = c(5445845, 5455861)) +
   facet_wrap(~lyr) + 
@@ -694,9 +699,15 @@ ggplot() + theme_void(18) +
 ```
 
 <div class="figure">
-<img src="06-LandscapeMetrics_files/figure-html/unnamed-chunk-24-1.png" alt="Patches of two forest types identified by the `lsm_p_area` function." width="672" />
-<p class="caption">(\#fig:unnamed-chunk-24)Patches of two forest types identified by the `lsm_p_area` function.</p>
+<img src="06-LandscapeMetrics_files/figure-html/ViewPatches-1.png" alt="Patches of two forest types identified by the `lsm_p_area` function." width="672" />
+<p class="caption">(\#fig:ViewPatches)Patches of two forest types identified by the `lsm_p_area` function.</p>
 </div>
+
+``` r
+# NOTE: Values in coord_sf are unique to the example! 
+# Your landscape will require different values. 
+# You cannot copy-paste this chunk without editing to complete your assignment.
+```
 
 ### Evaluating patch configuration 
 
@@ -789,12 +800,17 @@ mef_p_core %>%
 
 
 
-Table: (\#tab:unnamed-chunk-27)Summary statistics for core area (at least 60 m from patch edge) by forest type.
+Table: (\#tab:unnamed-chunk-26)Summary statistics for core area (at least 60 m from patch edge) by forest type.
 
 |Class            | N w/ core| Largest (ha)| Smallest (ha)|Mean area (±SE) |
 |:----------------|---------:|------------:|-------------:|:---------------|
 |Evergreen Forest |        49|           38|          0.09|3.5 ± 1         |
 |Mixed Forest     |        68|          100|          0.09|6.4 ± 2         |
+
+``` r
+# NOTE: `Mixed Forest` and `Evergreen Forest` are unique to the example. 
+# It is very likely you will want to investigate different land cover classes
+```
 
 Note that the smallest core areas are still a single pixel (0.09 ha), but as configured here, they are in the center of patches that include the core pixel + two pixels in each direction.
 
@@ -806,6 +822,8 @@ The `get_boundaries` function returns not just the boundaries of patches, but di
 b_sr <- get_boundaries(p_sr, edge_depth = 2)[[1]]
 names(b_sr) <- 'Mixed Forest'
 b_sr$`Evergreen Forest` <- get_boundaries(p_sr, edge_depth = 2)[[2]]
+# NOTE: `Mixed Forest` is unique to the example. 
+# It is very likely you will want to investigate a different land cover class
 
 ggplot() + theme_void(18) + 
   geom_spatraster(data = b_sr,
@@ -824,7 +842,13 @@ ggplot() + theme_void(18) +
         legend.title = element_blank())
 ```
 
-<img src="06-LandscapeMetrics_files/figure-html/unnamed-chunk-28-1.png" alt="" width="672" />
+<img src="06-LandscapeMetrics_files/figure-html/unnamed-chunk-27-1.png" alt="" width="672" />
+
+``` r
+# NOTE: Values in coord_sf are unique to the example! 
+# Your landscape will require different values. 
+# You cannot copy-paste this chunk without editing to complete your assignment.
+```
 
 Getting to see core areas on the map naturally makes one wonder whether they fall into any of the conservation area features analysed previously. 
 It is easy to overlay the PADUS vector data
@@ -850,7 +874,13 @@ ggplot() + theme_void(18) +
         legend.title = element_blank())
 ```
 
-<img src="06-LandscapeMetrics_files/figure-html/unnamed-chunk-29-1.png" alt="" width="672" />
+<img src="06-LandscapeMetrics_files/figure-html/unnamed-chunk-28-1.png" alt="" width="672" />
+
+``` r
+# NOTE: Values in coord_sf are unique to the example! 
+# Your landscape will require different values. 
+# You cannot copy-paste this chunk without editing to complete your assignment.
+```
 
 
 Several landscape metrics allow one to evaluate patch configuration. 

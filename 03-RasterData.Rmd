@@ -150,8 +150,9 @@ As one might expect, Pineland is dominated by Evergreen and Mixed Forest, and as
 
 Finally, let's compare land cover across two tracts under different ownership, the largest state park (Pineland) and the Pisgah Hill Preserve we worked with earlier: 
 
-```{r}
+```{r PinePisgahCreation}
 pacman::p_load(spatialEco) # provides sf_dissolve() shortcut function
+# Copy-Paste warning: place names and named object unique to example
 # Combine the Pineland and Pisgah Hill conservation areas
   PinePisgah <-  
     bind_rows(
@@ -380,7 +381,8 @@ For example, *How does NDVI change over the seasons for different forest types?*
 To address these questions, focus again on the Pineland/Pisgah Hill comparison. 
 Get the land cover information for each tract in the vector format:
 
-```{r warning = FALSE, fig.width = 6, fig.height=3.5, fig.cap="Categorical land cover classifications for two conservation areas near Unity Environmental University."}
+```{r CatLandClassesGG, warning = FALSE, fig.width = 6, fig.height=3.5, fig.cap="Categorical land cover classifications for two conservation areas near Unity Environmental University."}
+# Copy-Paste warning: PinePisgah is unique to the example!
 pp_lc <-   
   lc_sf  %>%
     st_intersection(PinePisgah)
@@ -393,6 +395,7 @@ pp_lc %>%
                      group_by(Name) %>%
                      slice(1) , 
                    aes(label = Name), 
+                   # these values unique to example
                    position = position_nudge(x = c(000, -500), 
                                              y = c(-2500, 1500)))
 ```
@@ -401,14 +404,15 @@ The `extract` function accepts an optional argument, `fun`, that allows one to d
 Here, the NDVI data are summarized as mean and standard deviation (with `mean` and `sd`, respectively) for each land cover type in both conservation areas. 
 Binding the results with the original categories assigned in the vector data provide the columns of information one needs to interpret the summarized data:
 
-```{r tab.cap= "Snippet of summarized NDVI in forested areas of conservation areas by season." }
+```{r ForestNDVI, tab.cap= "Snippet of summarized NDVI in forested areas of conservation areas by season." }
+# Copy-Paste warning: the filter on forests is unique to the example
 pp_lc_sum <-
   pp_lc %>%
     vect() %>%  # convert to terra format
     extract(ndvi, ., 
             fun = c('mean','sd')) %>%   # summarize functions
     cbind(vect(pp_lc)) %>%    # bind NDVI summary stats to categorical data
-    filter(str_detect(Class, 'Forest'))  # Focus on the forests
+    filter(str_detect(Class, 'Forest'))  # Focus on forests; unique to example
 
 pp_lc_sum %>%
   mutate(across(where(is.numeric), ~ round(.x, 2))) %>%

@@ -67,13 +67,13 @@ Considerations for adjusting this value for your landscape are discussed below.
 
 
 ``` r
-# If one knows the coordinates, create AOI from point
+# If one knows the coordinates, create AOI from point (coords unique to example)
   unity_pt <-
     c(-70.25754, 43.905648) %>% # Known coordinates as Longitude, Latitude
     st_point() %>%  # convert coords to simple feature (sf) with point geometry
     st_sfc(crs = "EPSG:4326") %>%   # define original CRS for simple feasure
     st_transform(3857) %>%          # Convert CRS in degrees to CRS in meters
-    st_buffer(buff) 
+    st_buffer(buff)                 # Buffer the point by 'buff' meters
 ```
 
 ### AOI from a place-name lookup 
@@ -87,7 +87,7 @@ To ensure consistent output from these two alternative approaches to AOI creatio
 ``` r
 # No coords? No prob: osmdata package facilitates look-up by name
   unity_osm <-  
-    getbb(place_name = 'Unity Environmental University', 
+    getbb(place_name = 'Unity Environmental University', # unique to example
           format_out = "sf_polygon") %>%
       st_transform(3857) %>%
       st_centroid() %>%
@@ -96,7 +96,7 @@ To ensure consistent output from these two alternative approaches to AOI creatio
  
 ### Circular AOI as square 
 
-Buffering around points generates a circle. 
+Buffering around a point generates a circle. 
 AOIs are often angular, which is more compatible with raster data. 
 Convert circular AOIs to squares by redefining the AOI from the bounding box of the buffer circle (maximum spatial extent of the feature in X and Y dimensions): 
 
@@ -161,7 +161,7 @@ Area is easily calculated with `st_area`, but watch out, it defaults to square m
 ``` r
 SqKm <- 
   aoi_sf %>%
-    st_area() * 1e-6 
+    st_area() * 1e-6 # arithmetic for sq meters to sq kilometers
 as.numeric(SqKm)
 ```
 
@@ -191,7 +191,7 @@ To clean it up a bit, convert meters to kilometers:
 ``` r
 ew = bb[4] - bb[2]
 ns = bb[3] - bb[1]
-tibble(`East-West` = ew*0.001, 
+tibble(`East-West` = ew*0.001, # arithmetic for m to km
        `North-South` = ns*0.001) %>%
   round(1) 
 ```
@@ -211,13 +211,13 @@ tibble(`Centroid (deg Long Lat) ` = paste0(cent[1], ', ', cent[2]),
        `Area (Sq Km)` = as.numeric(SqKm %>% round(1)), 
        `East-West (km)` = round(ew*0.001, 1), 
        `North-South (km)` = round(ns*0.001, 1)) %>%
-  t() %>%
+  t() %>% # transpose (flip) columns to rows
   knitr::kable()
 ```
 
 
 
-Table: (\#tab:unnamed-chunk-10)Basic descriptive statistics of the AOI.
+Table: (\#tab:unnamed-chunk-9)Basic descriptive statistics of the AOI.
 
 |                        |              |
 |:-----------------------|:-------------|
@@ -260,8 +260,8 @@ ggplot() + theme_bw() +
 ```
 
 <div class="figure" style="text-align: center">
-<img src="01-AdoptALandscape_files/figure-html/unnamed-chunk-12-1.png" alt="The square AOI as it appears when plotted." width="50%" />
-<p class="caption">(\#fig:unnamed-chunk-12)The square AOI as it appears when plotted.</p>
+<img src="01-AdoptALandscape_files/figure-html/unnamed-chunk-11-1.png" alt="The square AOI as it appears when plotted." width="50%" />
+<p class="caption">(\#fig:unnamed-chunk-11)The square AOI as it appears when plotted.</p>
 </div>
 
 For the most part, you will find it much easier to use QGIS to visualize vector data over a base layer---as just one example, there is a QGIS plugin called "BasemapTiles" that offers several options for base layers.
@@ -296,6 +296,9 @@ Note that to get a nice fit between your AOI and the map data that are pulled do
 # This might take some tweaking and re-running to get really nice:
   ul = c(43.985, -70.32)   # Y max, X min
   lr = c(43.815, -70.20)   # Y min, X max
+# NOTE: These values are unique to the example! 
+# Your landscape will have different values. 
+# You cannot copy-paste this chunk without editing to complete your assignment.
 ```
 
 *As you tweak, remember that since the earth is squished and not a perfect sphere, degrees are not the same size in both dimensions. Latitude (Y coordinates) are more sensitive, so use thousandths. Hundreths are often sufficient for longitude (X coordinates).*

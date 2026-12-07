@@ -546,7 +546,7 @@ Let’s see how these tracts are related spatially:</p>
 <span id="cb40-3"><a href="VecDat.html#cb40-3" tabindex="-1"></a>  <span class="fu">ggplot</span>() <span class="sc">+</span> <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
 <span id="cb40-4"><a href="VecDat.html#cb40-4" tabindex="-1"></a>   <span class="fu">geom_sf</span>(<span class="at">fill =</span> <span class="st">&#39;lightgreen&#39;</span>) <span class="sc">+</span></span>
 <span id="cb40-5"><a href="VecDat.html#cb40-5" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="at">data =</span> aoi_sf, <span class="at">fill =</span> <span class="cn">NA</span>) </span></code></pre></div>
-<p><img src="02-VectorData_files/figure-html/unnamed-chunk-8-1.png" alt="" width="672" /></p>
+<p><img src="02-VectorData_files/figure-html/PownalTractsMap-1.png" alt="" width="672" /></p>
 <p>The map shows two tracts on the east side of the landscape.
 But the dataset lists three tracts.
 Force a plot by the names given in the data:</p>
@@ -556,7 +556,7 @@ Force a plot by the names given in the data:</p>
 <span id="cb41-4"><a href="VecDat.html#cb41-4" tabindex="-1"></a>  <span class="fu">ggplot</span>() <span class="sc">+</span> <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
 <span id="cb41-5"><a href="VecDat.html#cb41-5" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="at">fill =</span> <span class="st">&#39;lightgreen&#39;</span>) <span class="sc">+</span></span>
 <span id="cb41-6"><a href="VecDat.html#cb41-6" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>Name) <span class="co"># split map by tract names</span></span></code></pre></div>
-<p><img src="02-VectorData_files/figure-html/unnamed-chunk-9-1.png" alt="" width="672" /></p>
+<p><img src="02-VectorData_files/figure-html/unnamed-chunk-8-1.png" alt="" width="672" /></p>
 <p>The “Allen Road” designation appears to be redundant—the “Pownal Municipal Woodlot” consists of two tracts, not three.
 So as to not overestimate the area in the landscape owned by municipalities, it is best to filter the redundant tract out.
 (There are several GIS tools to combine or join features that have overlapping geometries, but reviewing them all here is beyond the scope of this exercise.)</p>

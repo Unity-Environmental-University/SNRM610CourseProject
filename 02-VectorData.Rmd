@@ -126,7 +126,7 @@ There are seven tracts in the landscape.
 Three of them are owned by the town of Pownal and appear similarly named, although not named identically.
 Let's see how these tracts are related spatially: 
 
-```{r}
+```{r PownalTractsMap}
 padus_sf %>%
   filter(str_detect(Name, 'Pownal')) %>% # filter any name with Pownal
   ggplot() + theme_bw() +

@@ -295,11 +295,24 @@ In Week 8, you will complete the course project with a free-standing presentatio
 <p>Along the way in weeks 1-6 you will complete an exercise that will contribute to a 1-2 page section of the final Plan.
 This document exists to support those exercises by providing detailed, step-by-step instructions to work through example exercises in that demonstrate how to achieve the results required for each assignment; when data analysis and/or visualization is required, <strong>R</strong> script for the example is provided that you can adapt for your own purposes.
 You are neither required to use <strong>R</strong> nor do you even need to work through these examples if you are confident in your ability to perform the required tasks.</p>
+<p><strong>Warning against mindless copy-pasting</strong></p>
+<p>A great feature of Bookdown, the system that generated this document, is the “copy script” button in the upper-right corner of each code chunk.
+Clicking this will allow you to paste the code chunk as-is into your own <strong>R</strong> script or R markdown file.
+Great care has been taken to write these scripts such that they can easily be adapted from the example (the landscape around Unity Environmental University) to the specific landscape you are using for your Landscape Action Plan.
+<em>This does not mean you can run every code chunk as-is from the example.</em>
+You will need to edit some chunks.
+As a general rule, functions that include values or names as arguments are likely written specifically for the example and will require your attention to run without error.
+Examples include:</p>
+<ul>
+<li>Specific coordinates being used to <a href="#AOIptcoord">create a geospatial feature</a> or <a href="#ViewPatches">define a map extent</a></li>
+<li>Specific factor level names being used to filter by <a href="#PinePisgahCreation">place names and objects that refer to them</a> or <a href="#ForestNDVI">land cover class</a></li>
+<li>Adjustment values for <a href="#CatLandClassesGG">position of map labels</a></li>
+</ul>
 </div>
 </div>
 <div id="getting-started-with-r" class="section level2 hasAnchor" number="0.2">
 <h2><span class="header-section-number">0.2</span> Getting started with <strong>R</strong><a href="index.html#getting-started-with-r" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<p>For students who want support in performing the tasks required to complete weekly assignments, this document provides wworked examples that demonstrate how to perform the various steps.
+<p>For students who want support in performing the tasks required to complete weekly assignments, this document provides worked examples that demonstrate how to perform the various steps.
 Based on the “see one, do one” approach, these examples include complete script for each step that you can modify for your own project.
 These scripts are written for the <strong>R</strong> statistical environment, which you were introduced to in MATH 510.
 While you are not required to use <strong>R</strong> and are welcome to complete your assignments in any program (QGIS, ArcGIS, etc.) or programming language (Python, Matlab, etc.), the step-by-step instructions are only available in <strong>R</strong>, with a few tips for visualization in QGIS.
@@ -350,11 +363,11 @@ This means a heavy reliance on</p>
 <ul>
 <li>Data wrangling with <code>dplyr</code> verbs and those of other standard <code>tidyverse</code> packages</li>
 <li><code>ggplot2</code> for visualization</li>
-<li><a href="https://style.tidyverse.org/pipes.html">Pipes</a>! Which continue to use the <code>%&gt;%</code> operator and occassionally the <code>.</code> convention, which is not supported by the more modern <code>|&gt;</code> pipe operator; alter at your own risk.</li>
+<li><a href="https://style.tidyverse.org/pipes.html">Pipes</a>! These continue to use the <code>%&gt;%</code> operator and occassionally the <code>.</code> convention, which is not supported by the more modern <code>|&gt;</code> pipe operator; alter pipe operators at your own risk.</li>
 <li>The <a href="https://r-spatial.github.io/sf/">simple features (<code>sf</code>)</a> package for geospatial data in vector format</li>
 <li>Raster data are handled with <a href="https://rspatial.github.io/terra/index.html"><code>terra</code></a> supported by <a href="https://dieghernan.github.io/tidyterra/"><code>tidyterra</code></a></li>
 </ul>
-<p>If you already do a lot of work in <strong>R</strong> and have your own preferences, you are certainly not required to write your code as above or use these specific packages.
+<p>If you already do a lot of work in <strong>R</strong> and have your own preferences—<em>e.g.</em> <code>stars</code> vs <code>terra</code>—you are certainly not required to write your code as above or use these specific packages.
 But for those less familiar with <strong>R</strong>, the script provided will require only minimal modification for you to complete the tasks required for weekly assignments and the course project.</p>
 </div>
 <div id="r-markdown" class="section level3 hasAnchor" number="0.2.3">

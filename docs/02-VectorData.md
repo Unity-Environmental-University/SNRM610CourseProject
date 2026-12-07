@@ -220,7 +220,7 @@ padus_sf %>%
   geom_sf(data = aoi_sf, fill = NA) 
 ```
 
-<img src="02-VectorData_files/figure-html/unnamed-chunk-8-1.png" alt="" width="672" />
+<img src="02-VectorData_files/figure-html/PownalTractsMap-1.png" alt="" width="672" />
 
 The map shows two tracts on the east side of the landscape. 
 But the dataset lists three tracts. 
@@ -236,7 +236,7 @@ padus_sf %>%
   facet_wrap(~Name) # split map by tract names
 ```
 
-<img src="02-VectorData_files/figure-html/unnamed-chunk-9-1.png" alt="" width="672" />
+<img src="02-VectorData_files/figure-html/unnamed-chunk-8-1.png" alt="" width="672" />
 
 The "Allen Road" designation appears to be redundant---the "Pownal Municipal Woodlot" consists of two tracts, not three. 
 So as to not overestimate the area in the landscape owned by municipalities, it is best to filter the redundant tract out. 

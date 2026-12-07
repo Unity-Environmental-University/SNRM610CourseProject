@@ -310,13 +310,13 @@ Considerations for adjusting this value for your landscape are discussed below.<
 <span id="cb5-2"><a href="AaL.html#cb5-2" tabindex="-1"></a>  buff <span class="ot">=</span> <span class="dv">5000</span>   <span class="co"># 5km/3.1 mi buffer around point locations</span></span></code></pre></div>
 <div id="aoi-from-known-point-coordinates" class="section level3 hasAnchor" number="1.2.1">
 <h3><span class="header-section-number">1.2.1</span> AOI from known point coordinates<a href="AaL.html#aoi-from-known-point-coordinates" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="AaL.html#cb6-1" tabindex="-1"></a><span class="co"># If one knows the coordinates, create AOI from point</span></span>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="AaL.html#cb6-1" tabindex="-1"></a><span class="co"># If one knows the coordinates, create AOI from point (coords unique to example)</span></span>
 <span id="cb6-2"><a href="AaL.html#cb6-2" tabindex="-1"></a>  unity_pt <span class="ot">&lt;-</span></span>
 <span id="cb6-3"><a href="AaL.html#cb6-3" tabindex="-1"></a>    <span class="fu">c</span>(<span class="sc">-</span><span class="fl">70.25754</span>, <span class="fl">43.905648</span>) <span class="sc">%&gt;%</span> <span class="co"># Known coordinates as Longitude, Latitude</span></span>
 <span id="cb6-4"><a href="AaL.html#cb6-4" tabindex="-1"></a>    <span class="fu">st_point</span>() <span class="sc">%&gt;%</span>  <span class="co"># convert coords to simple feature (sf) with point geometry</span></span>
 <span id="cb6-5"><a href="AaL.html#cb6-5" tabindex="-1"></a>    <span class="fu">st_sfc</span>(<span class="at">crs =</span> <span class="st">&quot;EPSG:4326&quot;</span>) <span class="sc">%&gt;%</span>   <span class="co"># define original CRS for simple feasure</span></span>
 <span id="cb6-6"><a href="AaL.html#cb6-6" tabindex="-1"></a>    <span class="fu">st_transform</span>(<span class="dv">3857</span>) <span class="sc">%&gt;%</span>          <span class="co"># Convert CRS in degrees to CRS in meters</span></span>
-<span id="cb6-7"><a href="AaL.html#cb6-7" tabindex="-1"></a>    <span class="fu">st_buffer</span>(buff) </span></code></pre></div>
+<span id="cb6-7"><a href="AaL.html#cb6-7" tabindex="-1"></a>    <span class="fu">st_buffer</span>(buff)                 <span class="co"># Buffer the point by &#39;buff&#39; meters</span></span></code></pre></div>
 </div>
 <div id="aoi-from-a-place-name-lookup" class="section level3 hasAnchor" number="1.2.2">
 <h3><span class="header-section-number">1.2.2</span> AOI from a place-name lookup<a href="AaL.html#aoi-from-a-place-name-lookup" class="anchor-section" aria-label="Anchor link to header"></a></h3>
@@ -326,7 +326,7 @@ But the returned polygon can vary in size–the one for Unity’s campus is very
 To ensure consistent output from these two alternative approaches to AOI creation, this script generalizes this process for any sized polygon by extracting and proceeding with a point determined as the centroid of the polygon:</p>
 <div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="AaL.html#cb7-1" tabindex="-1"></a><span class="co"># No coords? No prob: osmdata package facilitates look-up by name</span></span>
 <span id="cb7-2"><a href="AaL.html#cb7-2" tabindex="-1"></a>  unity_osm <span class="ot">&lt;-</span>  </span>
-<span id="cb7-3"><a href="AaL.html#cb7-3" tabindex="-1"></a>    <span class="fu">getbb</span>(<span class="at">place_name =</span> <span class="st">&#39;Unity Environmental University&#39;</span>, </span>
+<span id="cb7-3"><a href="AaL.html#cb7-3" tabindex="-1"></a>    <span class="fu">getbb</span>(<span class="at">place_name =</span> <span class="st">&#39;Unity Environmental University&#39;</span>, <span class="co"># unique to example</span></span>
 <span id="cb7-4"><a href="AaL.html#cb7-4" tabindex="-1"></a>          <span class="at">format_out =</span> <span class="st">&quot;sf_polygon&quot;</span>) <span class="sc">%&gt;%</span></span>
 <span id="cb7-5"><a href="AaL.html#cb7-5" tabindex="-1"></a>      <span class="fu">st_transform</span>(<span class="dv">3857</span>) <span class="sc">%&gt;%</span></span>
 <span id="cb7-6"><a href="AaL.html#cb7-6" tabindex="-1"></a>      <span class="fu">st_centroid</span>() <span class="sc">%&gt;%</span></span>
@@ -334,7 +334,7 @@ To ensure consistent output from these two alternative approaches to AOI creatio
 </div>
 <div id="circular-aoi-as-square" class="section level3 hasAnchor" number="1.2.3">
 <h3><span class="header-section-number">1.2.3</span> Circular AOI as square<a href="AaL.html#circular-aoi-as-square" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<p>Buffering around points generates a circle.
+<p>Buffering around a point generates a circle.
 AOIs are often angular, which is more compatible with raster data.
 Convert circular AOIs to squares by redefining the AOI from the bounding box of the buffer circle (maximum spatial extent of the feature in X and Y dimensions):</p>
 <div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="AaL.html#cb8-1" tabindex="-1"></a><span class="co"># Select accordingly based on how you defined the initial point</span></span>
@@ -374,7 +374,7 @@ Let’s re-project:</p>
 <p>Area is easily calculated with <code>st_area</code>, but watch out, it defaults to square meters and ought to be converted to something more useful, like square kilometers:</p>
 <div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="AaL.html#cb13-1" tabindex="-1"></a>SqKm <span class="ot">&lt;-</span> </span>
 <span id="cb13-2"><a href="AaL.html#cb13-2" tabindex="-1"></a>  aoi_sf <span class="sc">%&gt;%</span></span>
-<span id="cb13-3"><a href="AaL.html#cb13-3" tabindex="-1"></a>    <span class="fu">st_area</span>() <span class="sc">*</span> <span class="fl">1e-6</span> </span>
+<span id="cb13-3"><a href="AaL.html#cb13-3" tabindex="-1"></a>    <span class="fu">st_area</span>() <span class="sc">*</span> <span class="fl">1e-6</span> <span class="co"># arithmetic for sq meters to sq kilometers</span></span>
 <span id="cb13-4"><a href="AaL.html#cb13-4" tabindex="-1"></a><span class="fu">as.numeric</span>(SqKm)</span></code></pre></div>
 <pre><code>## [1] 100.266</code></pre>
 <p>To calculate the spatial extent of the AOI, first find the corners of the <em>bounding box</em>—the smallest rectangle that encloses all features in the layer—with <code>st_bbox</code>:</p>
@@ -388,7 +388,7 @@ Let’s re-project:</p>
 To clean it up a bit, convert meters to kilometers:</p>
 <div class="sourceCode" id="cb17"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb17-1"><a href="AaL.html#cb17-1" tabindex="-1"></a>ew <span class="ot">=</span> bb[<span class="dv">4</span>] <span class="sc">-</span> bb[<span class="dv">2</span>]</span>
 <span id="cb17-2"><a href="AaL.html#cb17-2" tabindex="-1"></a>ns <span class="ot">=</span> bb[<span class="dv">3</span>] <span class="sc">-</span> bb[<span class="dv">1</span>]</span>
-<span id="cb17-3"><a href="AaL.html#cb17-3" tabindex="-1"></a><span class="fu">tibble</span>(<span class="st">`</span><span class="at">East-West</span><span class="st">`</span> <span class="ot">=</span> ew<span class="sc">*</span><span class="fl">0.001</span>, </span>
+<span id="cb17-3"><a href="AaL.html#cb17-3" tabindex="-1"></a><span class="fu">tibble</span>(<span class="st">`</span><span class="at">East-West</span><span class="st">`</span> <span class="ot">=</span> ew<span class="sc">*</span><span class="fl">0.001</span>, <span class="co"># arithmetic for m to km</span></span>
 <span id="cb17-4"><a href="AaL.html#cb17-4" tabindex="-1"></a>       <span class="st">`</span><span class="at">North-South</span><span class="st">`</span> <span class="ot">=</span> ns<span class="sc">*</span><span class="fl">0.001</span>) <span class="sc">%&gt;%</span></span>
 <span id="cb17-5"><a href="AaL.html#cb17-5" tabindex="-1"></a>  <span class="fu">round</span>(<span class="dv">1</span>) </span></code></pre></div>
 <pre><code>## # A tibble: 1 × 2
@@ -400,10 +400,10 @@ To clean it up a bit, convert meters to kilometers:</p>
 <span id="cb19-2"><a href="AaL.html#cb19-2" tabindex="-1"></a>       <span class="st">`</span><span class="at">Area (Sq Km)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">as.numeric</span>(SqKm <span class="sc">%&gt;%</span> <span class="fu">round</span>(<span class="dv">1</span>)), </span>
 <span id="cb19-3"><a href="AaL.html#cb19-3" tabindex="-1"></a>       <span class="st">`</span><span class="at">East-West (km)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">round</span>(ew<span class="sc">*</span><span class="fl">0.001</span>, <span class="dv">1</span>), </span>
 <span id="cb19-4"><a href="AaL.html#cb19-4" tabindex="-1"></a>       <span class="st">`</span><span class="at">North-South (km)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">round</span>(ns<span class="sc">*</span><span class="fl">0.001</span>, <span class="dv">1</span>)) <span class="sc">%&gt;%</span></span>
-<span id="cb19-5"><a href="AaL.html#cb19-5" tabindex="-1"></a>  <span class="fu">t</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb19-5"><a href="AaL.html#cb19-5" tabindex="-1"></a>  <span class="fu">t</span>() <span class="sc">%&gt;%</span> <span class="co"># transpose (flip) columns to rows</span></span>
 <span id="cb19-6"><a href="AaL.html#cb19-6" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>()</span></code></pre></div>
 <table>
-<caption><span id="tab:unnamed-chunk-10">Table 1.1: </span>Basic descriptive statistics of the AOI.</caption>
+<caption><span id="tab:unnamed-chunk-9">Table 1.1: </span>Basic descriptive statistics of the AOI.</caption>
 <tbody>
 <tr class="odd">
 <td align="left">Centroid (deg Long Lat)</td>
@@ -473,8 +473,8 @@ However, the script will use the (more convenient) geopackage format:</p>
 For example, it is difficult to assess an AOI when it just pops up as a square:</p>
 <div class="sourceCode" id="cb21"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb21-1"><a href="AaL.html#cb21-1" tabindex="-1"></a><span class="fu">ggplot</span>() <span class="sc">+</span> <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
 <span id="cb21-2"><a href="AaL.html#cb21-2" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="at">data =</span> aoi_sf)</span></code></pre></div>
-<div class="figure" style="text-align: center"><span style="display:block;" id="fig:unnamed-chunk-12"></span>
-<img src="01-AdoptALandscape_files/figure-html/unnamed-chunk-12-1.png" alt="The square AOI as it appears when plotted." width="50%" />
+<div class="figure" style="text-align: center"><span style="display:block;" id="fig:unnamed-chunk-11"></span>
+<img src="01-AdoptALandscape_files/figure-html/unnamed-chunk-11-1.png" alt="The square AOI as it appears when plotted." width="50%" />
 <p class="caption">
 Figure 1.3: The square AOI as it appears when plotted.
 </p>
@@ -497,7 +497,10 @@ Create an object for each, defined as such.
 Note that to get a nice fit between your AOI and the map data that are pulled down from OpenStreetMap might take some tweaking of the tenths and hundreths of the coordinates; you’ll need to play around with that on your own for your AOI.</p>
 <div class="sourceCode" id="cb24"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb24-1"><a href="AaL.html#cb24-1" tabindex="-1"></a><span class="co"># This might take some tweaking and re-running to get really nice:</span></span>
 <span id="cb24-2"><a href="AaL.html#cb24-2" tabindex="-1"></a>  ul <span class="ot">=</span> <span class="fu">c</span>(<span class="fl">43.985</span>, <span class="sc">-</span><span class="fl">70.32</span>)   <span class="co"># Y max, X min</span></span>
-<span id="cb24-3"><a href="AaL.html#cb24-3" tabindex="-1"></a>  lr <span class="ot">=</span> <span class="fu">c</span>(<span class="fl">43.815</span>, <span class="sc">-</span><span class="fl">70.20</span>)   <span class="co"># Y min, X max</span></span></code></pre></div>
+<span id="cb24-3"><a href="AaL.html#cb24-3" tabindex="-1"></a>  lr <span class="ot">=</span> <span class="fu">c</span>(<span class="fl">43.815</span>, <span class="sc">-</span><span class="fl">70.20</span>)   <span class="co"># Y min, X max</span></span>
+<span id="cb24-4"><a href="AaL.html#cb24-4" tabindex="-1"></a><span class="co"># </span><span class="al">NOTE</span><span class="co">: These values are unique to the example! </span></span>
+<span id="cb24-5"><a href="AaL.html#cb24-5" tabindex="-1"></a><span class="co"># Your landscape will have different values. </span></span>
+<span id="cb24-6"><a href="AaL.html#cb24-6" tabindex="-1"></a><span class="co"># You cannot copy-paste this chunk without editing to complete your assignment.</span></span></code></pre></div>
 <p><em>As you tweak, remember that since the earth is squished and not a perfect sphere, degrees are not the same size in both dimensions. Latitude (Y coordinates) are more sensitive, so use thousandths. Hundreths are often sufficient for longitude (X coordinates).</em></p>
 </div>
 <div id="complete-imagery-request" class="section level3 hasAnchor" number="1.3.2">

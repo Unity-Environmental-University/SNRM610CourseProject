@@ -63,9 +63,24 @@ Along the way in weeks 1-6 you will complete an exercise that will contribute to
 This document exists to support those exercises by providing detailed, step-by-step instructions to work through example exercises in that demonstrate how to achieve the results required for each assignment; when data analysis and/or visualization is required, **R** script for the example is provided that you can adapt for your own purposes. 
 You are neither required to use **R** nor do you even need to work through these examples if you are confident in your ability to perform the required tasks.
 
+**Warning against mindless copy-pasting**
+
+A great feature of Bookdown, the system that generated this document, is the "copy script" button in the upper-right corner of each code chunk. 
+Clicking this will allow you to paste the code chunk as-is into your own **R** script or R markdown file.
+Great care has been taken to write these scripts such that they can easily be adapted from the example (the landscape around Unity Environmental University) to the specific landscape you are using for your Landscape Action Plan.
+*This does not mean you can run every code chunk as-is from the example.*
+You will need to edit some chunks. 
+As a general rule, functions that include values or names as arguments are likely written specifically for the example and will require your attention to run without error.
+Examples include:
+
+* Specific coordinates being used to [create a geospatial feature](#AOIptcoord) or [define a map extent](#ViewPatches)
+* Specific factor level names being used to filter by [place names and objects that refer to them](#PinePisgahCreation) or [land cover class](#ForestNDVI)
+* Adjustment values for [position of map labels](#CatLandClassesGG)
+
+
 ## Getting started with **R**
 
-For students who want support in performing the tasks required to complete weekly assignments, this document provides wworked examples that demonstrate how to perform the various steps. 
+For students who want support in performing the tasks required to complete weekly assignments, this document provides worked examples that demonstrate how to perform the various steps. 
 Based on the "see one, do one" approach, these examples include complete script for each step that you can modify for your own project.
 These scripts are written for the **R** statistical environment, which you were introduced to in MATH 510. 
 While you are not required to use **R** and are welcome to complete your assignments in any program (QGIS, ArcGIS, etc.) or programming language (Python, Matlab, etc.), the step-by-step instructions are only available in **R**, with a few tips for visualization in QGIS. 
@@ -131,11 +146,11 @@ This means a heavy reliance on
 
 * Data wrangling with `dplyr` verbs and those of other standard `tidyverse` packages
 * `ggplot2` for visualization
-* [Pipes](https://style.tidyverse.org/pipes.html)! Which continue to use the `%>%` operator and occassionally the `.` convention, which is not supported by the more modern `|>` pipe operator; alter at your own risk. 
+* [Pipes](https://style.tidyverse.org/pipes.html)! These continue to use the `%>%` operator and occassionally the `.` convention, which is not supported by the more modern `|>` pipe operator; alter pipe operators at your own risk. 
 * The [simple features (`sf`)](https://r-spatial.github.io/sf/) package for geospatial data in vector format
 * Raster data are handled with [`terra`](https://rspatial.github.io/terra/index.html) supported by [`tidyterra`](https://dieghernan.github.io/tidyterra/)
 
-If you already do a lot of work in **R** and have your own preferences, you are certainly not required to write your code as above or use these specific packages.
+If you already do a lot of work in **R** and have your own preferences---*e.g.* `stars` vs `terra`---you are certainly not required to write your code as above or use these specific packages.
 But for those less familiar with **R**, the script provided will require only minimal modification for you to complete the tasks required for weekly assignments and the course project.
 
 ### R Markdown

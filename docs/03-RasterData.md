@@ -220,6 +220,7 @@ Finally, let's compare land cover across two tracts under different ownership, t
 
 ``` r
 pacman::p_load(spatialEco) # provides sf_dissolve() shortcut function
+# Copy-Paste warning: place names and named object unique to example
 # Combine the Pineland and Pisgah Hill conservation areas
   PinePisgah <-  
     bind_rows(
@@ -249,8 +250,8 @@ pacman::p_load(spatialEco) # provides sf_dissolve() shortcut function
 ```
 
 <div class="figure">
-<img src="03-RasterData_files/figure-html/unnamed-chunk-6-1.png" alt="Land cover classifications for two conservation areas near Unity Environmental University: Pineland state park, and the Pisgah Hill private/NGO nature reserve." width="672" />
-<p class="caption">(\#fig:unnamed-chunk-6)Land cover classifications for two conservation areas near Unity Environmental University: Pineland state park, and the Pisgah Hill private/NGO nature reserve.</p>
+<img src="03-RasterData_files/figure-html/unnamed-chunk-5-1.png" alt="Land cover classifications for two conservation areas near Unity Environmental University: Pineland state park, and the Pisgah Hill private/NGO nature reserve." width="672" />
+<p class="caption">(\#fig:unnamed-chunk-5)Land cover classifications for two conservation areas near Unity Environmental University: Pineland state park, and the Pisgah Hill private/NGO nature reserve.</p>
 </div>
 
 One can retrieve theland cover data for each conservation area from the NLCD raster with *terra* functions `vect` and `extract`:
@@ -452,7 +453,7 @@ When multiple layers are stored in a single spatRaster object, `plot` automatica
   plot(ndvi)
 ```
 
-<img src="03-RasterData_files/figure-html/unnamed-chunk-13-1.png" alt="" width="672" />
+<img src="03-RasterData_files/figure-html/unnamed-chunk-12-1.png" alt="" width="672" />
 
 These NDVI data are what we ultimately wanted; while data so far have been stashed in the temp folder, now we can properly write the multi-layer NDVI raster to the local disk: 
 
@@ -472,6 +473,7 @@ Get the land cover information for each tract in the vector format:
 
 
 ``` r
+# Copy-Paste warning: PinePisgah is unique to the example!
 pp_lc <-   
   lc_sf  %>%
     st_intersection(PinePisgah)
@@ -484,13 +486,14 @@ pp_lc %>%
                      group_by(Name) %>%
                      slice(1) , 
                    aes(label = Name), 
+                   # these values unique to example
                    position = position_nudge(x = c(000, -500), 
                                              y = c(-2500, 1500)))
 ```
 
 <div class="figure">
-<img src="03-RasterData_files/figure-html/unnamed-chunk-15-1.png" alt="Categorical land cover classifications for two conservation areas near Unity Environmental University." width="576" />
-<p class="caption">(\#fig:unnamed-chunk-15)Categorical land cover classifications for two conservation areas near Unity Environmental University.</p>
+<img src="03-RasterData_files/figure-html/CatLandClassesGG-1.png" alt="Categorical land cover classifications for two conservation areas near Unity Environmental University." width="576" />
+<p class="caption">(\#fig:CatLandClassesGG)Categorical land cover classifications for two conservation areas near Unity Environmental University.</p>
 </div>
 
 The `extract` function accepts an optional argument, `fun`, that allows one to define one or more specific function(s) that will be used to return summaries of raster data retrieved from within the vector polygons, instead of simply returning each pixel's value. 
@@ -499,13 +502,14 @@ Binding the results with the original categories assigned in the vector data pro
 
 
 ``` r
+# Copy-Paste warning: the filter on forests is unique to the example
 pp_lc_sum <-
   pp_lc %>%
     vect() %>%  # convert to terra format
     extract(ndvi, ., 
             fun = c('mean','sd')) %>%   # summarize functions
     cbind(vect(pp_lc)) %>%    # bind NDVI summary stats to categorical data
-    filter(str_detect(Class, 'Forest'))  # Focus on the forests
+    filter(str_detect(Class, 'Forest'))  # Focus on forests; unique to example
 
 pp_lc_sum %>%
   mutate(across(where(is.numeric), ~ round(.x, 2))) %>%
@@ -514,7 +518,7 @@ pp_lc_sum %>%
 
 
 
-Table: (\#tab:unnamed-chunk-16)Snippet of summarized NDVI in forested areas of conservation areas by season.
+Table: (\#tab:ForestNDVI)Snippet of summarized NDVI in forested areas of conservation areas by season.
 
 | ID| mean_Spring| mean_Summer| mean_Fall| sd_Spring| sd_Summer| sd_Fall|Class            |Name        |
 |--:|-----------:|-----------:|---------:|---------:|---------:|-------:|:----------------|:-----------|
