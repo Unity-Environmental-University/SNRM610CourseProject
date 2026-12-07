@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Week 3 Raster data: Categorical and continuous vegetation data | SNRM 610 Course Project</title>
+  <meta name="description" content="Week 3 Raster data: Categorical and continuous vegetation data | SNRM 610 Course Project" />
+  <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="Week 3 Raster data: Categorical and continuous vegetation data | SNRM 610 Course Project" />
+  <meta property="og:type" content="book" />
+  
+  
+  
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Week 3 Raster data: Categorical and continuous vegetation data | SNRM 610 Course Project" />
+  
+  
+  
+
+
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="VecDat.html"/>
+<link rel="next" href="identify-describe-iaps.html"/>
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+
+
+<style type="text/css">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+<style type="text/css">
+/* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}
+</style>
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li><a href="./">SNRM 610 Landscape Ecology</a></li>
+
+<li class="divider"></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>Introduction to the Course Project</a>
+<ul>
+<li class="chapter" data-level="0.1" data-path="index.html"><a href="index.html#the-landscape-action-plan"><i class="fa fa-check"></i><b>0.1</b> The Landscape Action Plan</a>
+<ul>
+<li class="chapter" data-level="0.1.1" data-path="index.html"><a href="index.html#scenario"><i class="fa fa-check"></i><b>0.1.1</b> Scenario</a></li>
+<li class="chapter" data-level="0.1.2" data-path="index.html"><a href="index.html#key-components"><i class="fa fa-check"></i><b>0.1.2</b> Key components</a></li>
+<li class="chapter" data-level="0.1.3" data-path="index.html"><a href="index.html#final-deliverables"><i class="fa fa-check"></i><b>0.1.3</b> Final Deliverables</a></li>
+</ul></li>
+<li class="chapter" data-level="0.2" data-path="index.html"><a href="index.html#getting-started-with-r"><i class="fa fa-check"></i><b>0.2</b> Getting started with <strong>R</strong></a>
+<ul>
+<li class="chapter" data-level="0.2.1" data-path="index.html"><a href="index.html#PackCheckChunk"><i class="fa fa-check"></i><b>0.2.1</b> Install required packages</a></li>
+<li class="chapter" data-level="0.2.2" data-path="index.html"><a href="index.html#syntax"><i class="fa fa-check"></i><b>0.2.2</b> Syntax</a></li>
+<li class="chapter" data-level="0.2.3" data-path="index.html"><a href="index.html#r-markdown"><i class="fa fa-check"></i><b>0.2.3</b> R Markdown</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="1" data-path="AaL.html"><a href="AaL.html"><i class="fa fa-check"></i><b>1</b> Adopt-a-Landscape</a>
+<ul>
+<li class="chapter" data-level="1.1" data-path="AaL.html"><a href="AaL.html#choosing-your-landscape"><i class="fa fa-check"></i><b>1.1</b> Choosing your landscape</a></li>
+<li class="chapter" data-level="1.2" data-path="AaL.html"><a href="AaL.html#create-an-aoi-from-a-point"><i class="fa fa-check"></i><b>1.2</b> Create an AOI from a point</a>
+<ul>
+<li class="chapter" data-level="1.2.1" data-path="AaL.html"><a href="AaL.html#aoi-from-known-point-coordinates"><i class="fa fa-check"></i><b>1.2.1</b> AOI from known point coordinates</a></li>
+<li class="chapter" data-level="1.2.2" data-path="AaL.html"><a href="AaL.html#aoi-from-a-place-name-lookup"><i class="fa fa-check"></i><b>1.2.2</b> AOI from a place-name lookup</a></li>
+<li class="chapter" data-level="1.2.3" data-path="AaL.html"><a href="AaL.html#circular-aoi-as-square"><i class="fa fa-check"></i><b>1.2.3</b> Circular AOI as square</a></li>
+<li class="chapter" data-level="1.2.4" data-path="AaL.html"><a href="AaL.html#query-aoi-details"><i class="fa fa-check"></i><b>1.2.4</b> Query AOI details</a></li>
+<li class="chapter" data-level="1.2.5" data-path="AaL.html"><a href="AaL.html#write-aoi-to-geopackage-on-disk"><i class="fa fa-check"></i><b>1.2.5</b> Write AOI to Geopackage on disk</a></li>
+</ul></li>
+<li class="chapter" data-level="1.3" data-path="AaL.html"><a href="AaL.html#visualize-aoi-on-map"><i class="fa fa-check"></i><b>1.3</b> Visualize AOI on map</a>
+<ul>
+<li class="chapter" data-level="1.3.1" data-path="AaL.html"><a href="AaL.html#tweak-coordinates-for-request"><i class="fa fa-check"></i><b>1.3.1</b> Tweak coordinates for request</a></li>
+<li class="chapter" data-level="1.3.2" data-path="AaL.html"><a href="AaL.html#complete-imagery-request"><i class="fa fa-check"></i><b>1.3.2</b> Complete imagery request</a></li>
+<li class="chapter" data-level="1.3.3" data-path="AaL.html"><a href="AaL.html#view-and-save"><i class="fa fa-check"></i><b>1.3.3</b> View and save</a></li>
+<li class="chapter" data-level="1.3.4" data-path="AaL.html"><a href="AaL.html#note-on-aoi-revisions"><i class="fa fa-check"></i><b>1.3.4</b> Note on AOI revisions</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="VecDat.html"><a href="VecDat.html"><i class="fa fa-check"></i><b>2</b> Vector data: Protected lands ownership</a>
+<ul>
+<li class="chapter" data-level="2.1" data-path="VecDat.html"><a href="VecDat.html#fetch-and-process-pad-us-data"><i class="fa fa-check"></i><b>2.1</b> Fetch and process PAD-US data</a></li>
+<li class="chapter" data-level="2.2" data-path="VecDat.html"><a href="VecDat.html#summarize-land-tenure"><i class="fa fa-check"></i><b>2.2</b> Summarize land tenure</a>
+<ul>
+<li class="chapter" data-level="2.2.1" data-path="VecDat.html"><a href="VecDat.html#view-and-clean-data"><i class="fa fa-check"></i><b>2.2.1</b> View and clean data</a></li>
+<li class="chapter" data-level="2.2.2" data-path="VecDat.html"><a href="VecDat.html#summarize-land-ownership"><i class="fa fa-check"></i><b>2.2.2</b> Summarize land ownership</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="raster-data-categorical-and-continuous-vegetation-data.html"><a href="raster-data-categorical-and-continuous-vegetation-data.html"><i class="fa fa-check"></i><b>3</b> Raster data: Categorical and continuous vegetation data</a>
+<ul>
+<li class="chapter" data-level="3.1" data-path="raster-data-categorical-and-continuous-vegetation-data.html"><a href="raster-data-categorical-and-continuous-vegetation-data.html#categorical-land-cover-data"><i class="fa fa-check"></i><b>3.1</b> Categorical land cover data</a>
+<ul>
+<li class="chapter" data-level="3.1.1" data-path="raster-data-categorical-and-continuous-vegetation-data.html"><a href="raster-data-categorical-and-continuous-vegetation-data.html#summarize-land-cover"><i class="fa fa-check"></i><b>3.1.1</b> Summarize land cover</a></li>
+<li class="chapter" data-level="3.1.2" data-path="raster-data-categorical-and-continuous-vegetation-data.html"><a href="raster-data-categorical-and-continuous-vegetation-data.html#combine-raster-and-vector-data"><i class="fa fa-check"></i><b>3.1.2</b> Combine raster and vector data</a></li>
+</ul></li>
+<li class="chapter" data-level="3.2" data-path="raster-data-categorical-and-continuous-vegetation-data.html"><a href="raster-data-categorical-and-continuous-vegetation-data.html#continuous-environmental-data"><i class="fa fa-check"></i><b>3.2</b> Continuous environmental data</a>
+<ul>
+<li class="chapter" data-level="3.2.1" data-path="raster-data-categorical-and-continuous-vegetation-data.html"><a href="raster-data-categorical-and-continuous-vegetation-data.html#fetch-landsat-multispectral-data"><i class="fa fa-check"></i><b>3.2.1</b> Fetch Landsat multispectral data</a></li>
+<li class="chapter" data-level="3.2.2" data-path="raster-data-categorical-and-continuous-vegetation-data.html"><a href="raster-data-categorical-and-continuous-vegetation-data.html#calculate-vegetation-index"><i class="fa fa-check"></i><b>3.2.2</b> Calculate vegetation index</a></li>
+<li class="chapter" data-level="3.2.3" data-path="raster-data-categorical-and-continuous-vegetation-data.html"><a href="raster-data-categorical-and-continuous-vegetation-data.html#apply-continuous-data"><i class="fa fa-check"></i><b>3.2.3</b> Apply continuous data</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="identify-describe-iaps.html"><a href="identify-describe-iaps.html"><i class="fa fa-check"></i><b>4</b> Identify, describe IAPs</a></li>
+<li class="chapter" data-level="5" data-path="key-processes-and-issues.html"><a href="key-processes-and-issues.html"><i class="fa fa-check"></i><b>5</b> Key processes and issues</a></li>
+<li class="chapter" data-level="6" data-path="landscape-metrics.html"><a href="landscape-metrics.html"><i class="fa fa-check"></i><b>6</b> Landscape Metrics</a>
+<ul>
+<li class="chapter" data-level="6.1" data-path="landscape-metrics.html"><a href="landscape-metrics.html#getting-started"><i class="fa fa-check"></i><b>6.1</b> Getting started</a></li>
+<li class="chapter" data-level="6.2" data-path="landscape-metrics.html"><a href="landscape-metrics.html#landscape-level-metrics"><i class="fa fa-check"></i><b>6.2</b> Landscape-level metrics</a></li>
+<li class="chapter" data-level="6.3" data-path="landscape-metrics.html"><a href="landscape-metrics.html#class-level-metrics"><i class="fa fa-check"></i><b>6.3</b> Class-level metrics</a>
+<ul>
+<li class="chapter" data-level="6.3.1" data-path="landscape-metrics.html"><a href="landscape-metrics.html#summary-statistics"><i class="fa fa-check"></i><b>6.3.1</b> Summary statistics</a></li>
+<li class="chapter" data-level="6.3.2" data-path="landscape-metrics.html"><a href="landscape-metrics.html#aggregation-index"><i class="fa fa-check"></i><b>6.3.2</b> Aggregation Index</a></li>
+</ul></li>
+<li class="chapter" data-level="6.4" data-path="landscape-metrics.html"><a href="landscape-metrics.html#patch-level-metrics"><i class="fa fa-check"></i><b>6.4</b> Patch-level metrics</a>
+<ul>
+<li class="chapter" data-level="6.4.1" data-path="landscape-metrics.html"><a href="landscape-metrics.html#summarize-patch-number-area"><i class="fa fa-check"></i><b>6.4.1</b> Summarize patch number, area</a></li>
+<li class="chapter" data-level="6.4.2" data-path="landscape-metrics.html"><a href="landscape-metrics.html#evaluating-patch-configuration"><i class="fa fa-check"></i><b>6.4.2</b> Evaluating patch configuration</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="7" data-path="submit-landscape-action-plan.html"><a href="submit-landscape-action-plan.html"><i class="fa fa-check"></i><b>7</b> Submit Landscape Action Plan</a></li>
+<li class="chapter" data-level="8" data-path="landscape-action-plan-presentation.html"><a href="landscape-action-plan-presentation.html"><i class="fa fa-check"></i><b>8</b> Landscape Action Plan presentation</a></li>
+<li class="divider"></li>
+<li><a href="https://github.com/rstudio/bookdown" target="blank">Published with bookdown</a></li>
+
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">SNRM 610 Course Project</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="raster-data-categorical-and-continuous-vegetation-data" class="section level1 hasAnchor" number="3">
+<h1><span class="header-section-number">Week 3</span> Raster data: Categorical and continuous vegetation data<a href="raster-data-categorical-and-continuous-vegetation-data.html#raster-data-categorical-and-continuous-vegetation-data" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<p>Rasters are grids of equally-sized cells known as pixels to which values are assigned.
+Unlike vector data, which contain data only where a feature has been defined, the entire extent of a raster is gridded (if a cell does not have a value, it is given an NA).
+Values assigned in raster data can either be categorical—<em>e.g.</em> Small, Medium, Large—or continuous—<em>e.g.</em> real numbers between -1 and 1.
+While continuous data can be categorized—<em>e.g.</em> Low, Medium, High—continuous and categorical data types cannot be stored in the same raster file.</p>
+<div class="sourceCode" id="cb56"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb56-1"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb56-1" tabindex="-1"></a><span class="co"># Load packages required for Week 2 (pacman will ignore if they are already loaded)</span></span>
+<span id="cb56-2"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb56-2" tabindex="-1"></a>  pacman<span class="sc">::</span><span class="fu">p_load</span>(tidyverse, sf)</span>
+<span id="cb56-3"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb56-3" tabindex="-1"></a><span class="co"># Re-load spatial vector data</span></span>
+<span id="cb56-4"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb56-4" tabindex="-1"></a>  aoi_sf <span class="ot">&lt;-</span> <span class="fu">st_read</span>(<span class="st">&#39;./CourseProject.gpkg&#39;</span>, <span class="st">&#39;AOI&#39;</span>)</span>
+<span id="cb56-5"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb56-5" tabindex="-1"></a>  padus_sf <span class="ot">&lt;-</span> <span class="fu">st_read</span>(<span class="st">&#39;./CourseProject.gpkg&#39;</span>, <span class="st">&#39;padus&#39;</span>) </span></code></pre></div>
+<div id="categorical-land-cover-data" class="section level2 hasAnchor" number="3.1">
+<h2><span class="header-section-number">3.1</span> Categorical land cover data<a href="raster-data-categorical-and-continuous-vegetation-data.html#categorical-land-cover-data" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>A common type of categorical raster data in landscape ecology is land cover classification.
+While there are numerous criteria and sources for land cover classifications, this example uses the <a href="https://www.usgs.gov/centers/eros/science/annual-national-land-cover-database">USGS National Land Cover Database</a> for the conterminous US.</p>
+<p>Land cover classifications from the National Land Cover Database can be retrieved with the <code>get_nlcd</code> function from the <em>FedData</em> package, which takes the AOI and returns a cropped <code>SpatRaster</code> object.
+<code>SpatRaster</code> is the native format of the <em>terra</em> package, which is a good option for working with rasterized data in <strong>R</strong>.</p>
+<div class="sourceCode" id="cb57"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb57-1"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb57-1" tabindex="-1"></a>pacman<span class="sc">::</span><span class="fu">p_load</span>(FedData, terra)   </span>
+<span id="cb57-2"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb57-2" tabindex="-1"></a><span class="co"># fetch cropped raster</span></span>
+<span id="cb57-3"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb57-3" tabindex="-1"></a>  lc_sr <span class="ot">&lt;-</span> </span>
+<span id="cb57-4"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb57-4" tabindex="-1"></a>    <span class="fu">get_nlcd</span>( <span class="at">template =</span> aoi_sf,</span>
+<span id="cb57-5"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb57-5" tabindex="-1"></a>              <span class="at">label =</span> <span class="st">&quot;Unity&quot;</span>,</span>
+<span id="cb57-6"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb57-6" tabindex="-1"></a>              <span class="at">year =</span> <span class="dv">2019</span>, </span>
+<span id="cb57-7"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb57-7" tabindex="-1"></a>              <span class="at">force.redo =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb57-8"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb57-8" tabindex="-1"></a><span class="co"># save cropped raster locally</span></span>
+<span id="cb57-9"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb57-9" tabindex="-1"></a>  <span class="fu">writeRaster</span>(lc_sr, <span class="at">file=</span><span class="st">&#39;./data/NLCD.tif&#39;</span>)</span></code></pre></div>
+<p><em>Note: If running the above returns an error such as <code>Error in curl::curl_fetch_memory(url, handle = handle) : Error in the HTTP2 framing layer [www.mrlc.gov]</code>, just try to run it again. Some service on the other side was likely just busy in the moment you made your request.</em></p>
+<p>There are several options for visualizing these data.
+Firstly, <em>terra</em> supports the base <code>plot</code> function (Fig. <a href="raster-data-categorical-and-continuous-vegetation-data.html#fig:lcaoiplot">3.1</a>):</p>
+<div class="sourceCode" id="cb58"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb58-1"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb58-1" tabindex="-1"></a><span class="fu">plot</span>(lc_sr)</span></code></pre></div>
+<div class="figure"><span style="display:block;" id="fig:lcaoiplot"></span>
+<img src="03-RasterData_files/figure-html/lcaoiplot-1.png" alt="Land cover data for the AOI from the National Land Cover Database plotted with the base plot function. Note that the default CRS for the NLCD gives this plot a major rotation to align data from the extreme east of the country (Maine) with North in a map projection centered over the US." width="672" />
+<p class="caption">
+Figure 3.1: Land cover data for the AOI from the National Land Cover Database plotted with the base plot function. Note that the default CRS for the NLCD gives this plot a major rotation to align data from the extreme east of the country (Maine) with North in a map projection centered over the US.
+</p>
+</div>
+<p>Secondly, the <em>tidyterra</em> package provides <code>geom_spatraster</code> to plot SpatRaster objects with <code>ggplot</code>, and works alongside vector data plotted with <code>geom_sf</code> from <em>sf</em> (Fig. <a href="raster-data-categorical-and-continuous-vegetation-data.html#fig:lcaoigg">3.2</a>):</p>
+<div class="sourceCode" id="cb59"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb59-1"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb59-1" tabindex="-1"></a>pacman<span class="sc">::</span><span class="fu">p_load</span>(tidyterra)</span>
+<span id="cb59-2"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb59-2" tabindex="-1"></a><span class="fu">ggplot</span>() <span class="sc">+</span> <span class="fu">theme_void</span>() <span class="sc">+</span> </span>
+<span id="cb59-3"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb59-3" tabindex="-1"></a>  <span class="fu">geom_spatraster</span>(<span class="at">data =</span> lc_sr) <span class="sc">+</span></span>
+<span id="cb59-4"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb59-4" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="at">data =</span> aoi_sf, <span class="at">fill =</span> <span class="cn">NA</span>, <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb59-5"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb59-5" tabindex="-1"></a>  <span class="fu">coord_sf</span>(<span class="at">crs =</span> <span class="dv">3857</span>) <span class="co"># correct the skew from NLCD&#39;s default CRS</span></span></code></pre></div>
+<div class="figure"><span style="display:block;" id="fig:lcaoigg"></span>
+<img src="03-RasterData_files/figure-html/lcaoigg-1.png" alt="Land cover data for the AOI from the National Land Cover Database plotted with a tidyterra geom. Note the projection correction and the AOI overlay (dark outline)." width="672" />
+<p class="caption">
+Figure 3.2: Land cover data for the AOI from the National Land Cover Database plotted with a tidyterra geom. Note the projection correction and the AOI overlay (dark outline).
+</p>
+</div>
+<p>Thirdly, one can convert raster to vector and plot with packages like <em>sf</em> (Fig. <a href="raster-data-categorical-and-continuous-vegetation-data.html#fig:lcaoivec">3.3</a>).
+Note that this is typically only a good solution with categorical data like these, or after continuous data have been categorized.</p>
+<div class="sourceCode" id="cb60"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb60-1"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb60-1" tabindex="-1"></a>lc_sf <span class="ot">&lt;-</span></span>
+<span id="cb60-2"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb60-2" tabindex="-1"></a>  lc_sr <span class="sc">%&gt;%</span> </span>
+<span id="cb60-3"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb60-3" tabindex="-1"></a>    <span class="fu">as.polygons</span>(<span class="at">dissolve =</span> <span class="cn">TRUE</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb60-4"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb60-4" tabindex="-1"></a>    <span class="fu">st_as_sf</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb60-5"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb60-5" tabindex="-1"></a>    <span class="fu">st_transform</span>(<span class="dv">3857</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb61"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb61-1"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb61-1" tabindex="-1"></a>lc_sf <span class="sc">%&gt;%</span></span>
+<span id="cb61-2"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb61-2" tabindex="-1"></a>  <span class="fu">ggplot</span>() <span class="sc">+</span> <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="cb61-3"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb61-3" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="fu">aes</span>(<span class="at">fill =</span> Class))</span></code></pre></div>
+<div class="figure"><span style="display:block;" id="fig:lcaoivec"></span>
+<img src="03-RasterData_files/figure-html/lcaoivec-1.png" alt="Land cover data converted from raster to vector and plotted with geom\_sf." width="672" />
+<p class="caption">
+Figure 3.3: Land cover data converted from raster to vector and plotted with geom_sf.
+</p>
+</div>
+<div id="summarize-land-cover" class="section level3 hasAnchor" number="3.1.1">
+<h3><span class="header-section-number">3.1.1</span> Summarize land cover<a href="raster-data-categorical-and-continuous-vegetation-data.html#summarize-land-cover" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Thanks to <code>tidyterra</code>, one can work with SpatRasters pretty much like any other object in <strong>R</strong>.
+While area isn’t something one can directly calculate from the raster, a trick is to multiply the number of pixels in each class by the area of a single pixel, which can be found with <code>res</code> (note that this only works when the raster is projected in a meter-based CRS):</p>
+<div class="sourceCode" id="cb62"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb62-1"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb62-1" tabindex="-1"></a><span class="fu">res</span>(lc_sr)</span></code></pre></div>
+<pre><code>## [1] 30 30</code></pre>
+<p>So 30 m <span class="math inline">\(\times\)</span> 30 m = 900 m<sup>2</sup>:</p>
+<div class="sourceCode" id="cb64"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb64-1"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb64-1" tabindex="-1"></a><span class="co"># From last week: total area (ha) of the AOI/landscape, to calculate proportions</span></span>
+<span id="cb64-2"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb64-2" tabindex="-1"></a>  aoi_ha <span class="ot">=</span> <span class="fu">as.numeric</span>(<span class="fu">st_area</span>(aoi_sf) <span class="sc">*</span> <span class="fl">0.0001</span>)</span>
+<span id="cb64-3"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb64-3" tabindex="-1"></a>  lc_sr <span class="sc">%&gt;%</span> </span>
+<span id="cb64-4"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb64-4" tabindex="-1"></a>    <span class="fu">as_tibble</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb64-5"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb64-5" tabindex="-1"></a>    <span class="fu">group_by</span>(Class) <span class="sc">%&gt;%</span></span>
+<span id="cb64-6"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb64-6" tabindex="-1"></a>    <span class="fu">summarize</span>(<span class="at">Pixels =</span> <span class="fu">n</span>()) <span class="sc">%&gt;%</span> <span class="co"># Counts the number of pixels per class</span></span>
+<span id="cb64-7"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb64-7" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">SqM =</span> Pixels <span class="sc">*</span> <span class="dv">900</span>,  <span class="co"># area of a 30 x 30 m pixel</span></span>
+<span id="cb64-8"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb64-8" tabindex="-1"></a>           <span class="at">Ha =</span> SqM <span class="sc">*</span> <span class="fl">0.0001</span>,   <span class="co"># Convert default square meters to hectares</span></span>
+<span id="cb64-9"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb64-9" tabindex="-1"></a>           <span class="st">`</span><span class="at">% landscape</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">round</span>((Ha<span class="sc">/</span>aoi_ha)<span class="sc">*</span><span class="dv">100</span>, <span class="dv">1</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb64-10"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb64-10" tabindex="-1"></a>    <span class="fu">arrange</span>(<span class="fu">desc</span>(Ha)) <span class="sc">%&gt;%</span></span>
+<span id="cb64-11"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb64-11" tabindex="-1"></a>    knitr<span class="sc">::</span><span class="fu">kable</span>() <span class="co"># simple table function</span></span></code></pre></div>
+<table>
+<caption><span id="tab:UnityClasses">Table 3.1: </span>Land cover classes in the landscape around Unity Environmental University.</caption>
+<thead>
+<tr class="header">
+<th align="left">Class</th>
+<th align="right">Pixels</th>
+<th align="right">SqM</th>
+<th align="right">Ha</th>
+<th align="right">% landscape</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">NA</td>
+<td align="right">29804</td>
+<td align="right">26823600</td>
+<td align="right">2682.36</td>
+<td align="right">26.8</td>
+</tr>
+<tr class="even">
+<td align="left">Mixed Forest</td>
+<td align="right">24971</td>
+<td align="right">22473900</td>
+<td align="right">2247.39</td>
+<td align="right">22.4</td>
+</tr>
+<tr class="odd">
+<td align="left">Evergreen Forest</td>
+<td align="right">10963</td>
+<td align="right">9866700</td>
+<td align="right">986.67</td>
+<td align="right">9.8</td>
+</tr>
+<tr class="even">
+<td align="left">Pasture/Hay</td>
+<td align="right">5938</td>
+<td align="right">5344200</td>
+<td align="right">534.42</td>
+<td align="right">5.3</td>
+</tr>
+<tr class="odd">
+<td align="left">Woody Wetlands</td>
+<td align="right">4979</td>
+<td align="right">4481100</td>
+<td align="right">448.11</td>
+<td align="right">4.5</td>
+</tr>
+<tr class="even">
+<td align="left">Deciduous Forest</td>
+<td align="right">4077</td>
+<td align="right">3669300</td>
+<td align="right">366.93</td>
+<td align="right">3.7</td>
+</tr>
+<tr class="odd">
+<td align="left">Developed, Open Space</td>
+<td align="right">2582</td>
+<td align="right">2323800</td>
+<td align="right">232.38</td>
+<td align="right">2.3</td>
+</tr>
+<tr class="even">
+<td align="left">Developed, Low Intensity</td>
+<td align="right">1915</td>
+<td align="right">1723500</td>
+<td align="right">172.35</td>
+<td align="right">1.7</td>
+</tr>
+<tr class="odd">
+<td align="left">Developed, Medium Intensity</td>
+<td align="right">703</td>
+<td align="right">632700</td>
+<td align="right">63.27</td>
+<td align="right">0.6</td>
+</tr>
+<tr class="even">
+<td align="left">Emergent Herbaceous Wetlands</td>
+<td align="right">613</td>
+<td align="right">551700</td>
+<td align="right">55.17</td>
+<td align="right">0.6</td>
+</tr>
+<tr class="odd">
+<td align="left">Barren Land (Rock/Sand/Clay)</td>
+<td align="right">538</td>
+<td align="right">484200</td>
+<td align="right">48.42</td>
+<td align="right">0.5</td>
+</tr>
+<tr class="even">
+<td align="left">Shrub/Scrub</td>
+<td align="right">495</td>
+<td align="right">445500</td>
+<td align="right">44.55</td>
+<td align="right">0.4</td>
+</tr>
+<tr class="odd">
+<td align="left">Grassland/Herbaceous</td>
+<td align="right">406</td>
+<td align="right">365400</td>
+<td align="right">36.54</td>
+<td align="right">0.4</td>
+</tr>
+<tr class="even">
+<td align="left">Developed High Intensity</td>
+<td align="right">204</td>
+<td align="right">183600</td>
+<td align="right">18.36</td>
+<td align="right">0.2</td>
+</tr>
+<tr class="odd">
+<td align="left">Open Water</td>
+<td align="right">21</td>
+<td align="right">18900</td>
+<td align="right">1.89</td>
+<td align="right">0.0</td>
+</tr>
+</tbody>
+</table>
+<p>These data indicate that across the whole landscape, the most extensive land cover around Unity Environmental University is forest, especially Mixed Forest, and there are few developed areas (Table <a href="raster-data-categorical-and-continuous-vegetation-data.html#tab:UnityClasses">3.1</a>).
+As for agricultural land, 5% of the landscape is classified as Pasture/Hay.
+While Cropland is a classification in the NLCD, there is apparently so little around Unity that no pixels are classified as such in the NLCD.
+Just over a quarter of the landscape has no classification in the NLCD.</p>
+</div>
+<div id="combine-raster-and-vector-data" class="section level3 hasAnchor" number="3.1.2">
+<h3><span class="header-section-number">3.1.2</span> Combine raster and vector data<a href="raster-data-categorical-and-continuous-vegetation-data.html#combine-raster-and-vector-data" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>One can determine land cover classifications for specific areas of the landscape if they are included as features in vector data (Fig. <a href="raster-data-categorical-and-continuous-vegetation-data.html#fig:PinelandLC">3.4</a>).
+Let’s look at the largest protected area in the landscape, <a href="https://apps.web.maine.gov/cgi-bin/online/doc/parksearch/details.pl?park_id=62">Pineland Public Land</a>:</p>
+<div class="sourceCode" id="cb65"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb65-1"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb65-1" tabindex="-1"></a>pl_lc <span class="ot">&lt;-</span> </span>
+<span id="cb65-2"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb65-2" tabindex="-1"></a>  padus_sf <span class="sc">%&gt;%</span></span>
+<span id="cb65-3"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb65-3" tabindex="-1"></a>    <span class="fu">st_transform</span>(<span class="dv">5070</span>) <span class="sc">%&gt;%</span>          <span class="co"># CRS of NLCD</span></span>
+<span id="cb65-4"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb65-4" tabindex="-1"></a>    <span class="fu">filter</span>(Name <span class="sc">==</span> <span class="st">&#39;Pineland&#39;</span>) <span class="sc">%&gt;%</span>  <span class="co"># Focus on Pineland state park </span></span>
+<span id="cb65-5"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb65-5" tabindex="-1"></a>    <span class="fu">vect</span>() <span class="sc">%&gt;%</span>                      <span class="co"># convert to spatVector (terra&#39;s vector format)</span></span>
+<span id="cb65-6"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb65-6" tabindex="-1"></a>    <span class="fu">crop</span>(lc_sr, ., <span class="at">mask =</span> T)        <span class="co"># Crop NLCD data to Pineland</span></span></code></pre></div>
+<div class="sourceCode" id="cb66"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb66-1"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb66-1" tabindex="-1"></a><span class="fu">ggplot</span>() <span class="sc">+</span> <span class="fu">theme_void</span>() <span class="sc">+</span> </span>
+<span id="cb66-2"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb66-2" tabindex="-1"></a>  <span class="fu">geom_spatraster</span>(<span class="at">data =</span> pl_lc) <span class="sc">+</span></span>
+<span id="cb66-3"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb66-3" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="at">data =</span> <span class="fu">filter</span>(padus_sf, Name <span class="sc">==</span> <span class="st">&#39;Pineland&#39;</span>), </span>
+<span id="cb66-4"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb66-4" tabindex="-1"></a>          <span class="at">fill =</span> <span class="cn">NA</span>, <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb66-5"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb66-5" tabindex="-1"></a>  <span class="fu">coord_sf</span>(<span class="at">crs =</span> <span class="dv">3857</span>)</span></code></pre></div>
+<div class="figure"><span style="display:block;" id="fig:PinelandLC"></span>
+<img src="03-RasterData_files/figure-html/PinelandLC-1.png" alt="Map of land cover classifications for Pineland Public Land, a state park near Unity Environmental University." width="672" />
+<p class="caption">
+Figure 3.4: Map of land cover classifications for Pineland Public Land, a state park near Unity Environmental University.
+</p>
+</div>
+<p>In addition to cropping the maps, one can <code>extract</code> the data for vector features.
+Note that functions <code>vect</code> and <code>extract</code> are from the <em>terra</em> package, the former the vector data complement of <code>rast</code> that creates a <code>SpatVector</code> object.</p>
+<div class="sourceCode" id="cb67"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb67-1"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb67-1" tabindex="-1"></a>padus_sf <span class="sc">%&gt;%</span></span>
+<span id="cb67-2"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb67-2" tabindex="-1"></a>  <span class="fu">st_transform</span>(<span class="dv">5070</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb67-3"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb67-3" tabindex="-1"></a>  <span class="fu">filter</span>(Name <span class="sc">==</span> <span class="st">&#39;Pineland&#39;</span>) <span class="sc">%&gt;%</span> </span>
+<span id="cb67-4"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb67-4" tabindex="-1"></a>  <span class="fu">vect</span>() <span class="sc">%&gt;%</span> </span>
+<span id="cb67-5"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb67-5" tabindex="-1"></a> <span class="fu">extract</span>(lc_sr, .) <span class="sc">%&gt;%</span></span>
+<span id="cb67-6"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb67-6" tabindex="-1"></a>  <span class="fu">group_by</span>(Class) <span class="sc">%&gt;%</span></span>
+<span id="cb67-7"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb67-7" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">nCells =</span> <span class="fu">n</span>()) <span class="sc">%&gt;%</span></span>
+<span id="cb67-8"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb67-8" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">SqM =</span> nCells <span class="sc">*</span> <span class="dv">900</span>, </span>
+<span id="cb67-9"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb67-9" tabindex="-1"></a>         <span class="at">Ha =</span> SqM <span class="sc">*</span> <span class="fl">0.0001</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb67-10"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb67-10" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(Ha)) <span class="sc">%&gt;%</span></span>
+<span id="cb67-11"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb67-11" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>()</span></code></pre></div>
+<table>
+<caption><span id="tab:PinelandCoverSum">Table 3.2: </span>Land cover classifications for Pineland Public Land.</caption>
+<thead>
+<tr class="header">
+<th align="left">Class</th>
+<th align="right">nCells</th>
+<th align="right">SqM</th>
+<th align="right">Ha</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Evergreen Forest</td>
+<td align="right">2368</td>
+<td align="right">2131200</td>
+<td align="right">213.12</td>
+</tr>
+<tr class="even">
+<td align="left">Mixed Forest</td>
+<td align="right">2302</td>
+<td align="right">2071800</td>
+<td align="right">207.18</td>
+</tr>
+<tr class="odd">
+<td align="left">Deciduous Forest</td>
+<td align="right">219</td>
+<td align="right">197100</td>
+<td align="right">19.71</td>
+</tr>
+<tr class="even">
+<td align="left">Woody Wetlands</td>
+<td align="right">205</td>
+<td align="right">184500</td>
+<td align="right">18.45</td>
+</tr>
+<tr class="odd">
+<td align="left">Shrub/Scrub</td>
+<td align="right">58</td>
+<td align="right">52200</td>
+<td align="right">5.22</td>
+</tr>
+<tr class="even">
+<td align="left">Developed, Open Space</td>
+<td align="right">38</td>
+<td align="right">34200</td>
+<td align="right">3.42</td>
+</tr>
+<tr class="odd">
+<td align="left">Developed, Low Intensity</td>
+<td align="right">25</td>
+<td align="right">22500</td>
+<td align="right">2.25</td>
+</tr>
+<tr class="even">
+<td align="left">Developed, Medium Intensity</td>
+<td align="right">2</td>
+<td align="right">1800</td>
+<td align="right">0.18</td>
+</tr>
+<tr class="odd">
+<td align="left">Emergent Herbaceous Wetlands</td>
+<td align="right">1</td>
+<td align="right">900</td>
+<td align="right">0.09</td>
+</tr>
+</tbody>
+</table>
+<p>As one might expect, Pineland is dominated by Evergreen and Mixed Forest, and as a state park property, it has very little developed area (Table <a href="raster-data-categorical-and-continuous-vegetation-data.html#tab:PinelandCoverSum">3.2</a>).</p>
+<p>Finally, let’s compare land cover across two tracts under different ownership, the largest state park (Pineland) and the Pisgah Hill Preserve we worked with earlier:</p>
+<div class="sourceCode" id="cb68"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb68-1"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb68-1" tabindex="-1"></a>pacman<span class="sc">::</span><span class="fu">p_load</span>(spatialEco) <span class="co"># provides sf_dissolve() shortcut function</span></span>
+<span id="cb68-2"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb68-2" tabindex="-1"></a><span class="co"># Combine the Pineland and Pisgah Hill conservation areas</span></span>
+<span id="cb68-3"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb68-3" tabindex="-1"></a>  PinePisgah <span class="ot">&lt;-</span>  </span>
+<span id="cb68-4"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb68-4" tabindex="-1"></a>    <span class="fu">bind_rows</span>(</span>
+<span id="cb68-5"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb68-5" tabindex="-1"></a>    <span class="fu">filter</span>(padus_sf, Name <span class="sc">==</span> <span class="st">&#39;Pineland&#39;</span>) , </span>
+<span id="cb68-6"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb68-6" tabindex="-1"></a>    <span class="fu">filter</span>(padus_sf, <span class="fu">str_detect</span>(Name, <span class="st">&#39;Pisgah&#39;</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb68-7"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb68-7" tabindex="-1"></a>      <span class="fu">mutate</span>(<span class="at">Name =</span> <span class="st">&#39;Pisgah Hill&#39;</span>) )  <span class="sc">%&gt;%</span></span>
+<span id="cb68-8"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb68-8" tabindex="-1"></a>    <span class="fu">sf_dissolve</span>(<span class="st">&quot;Name&quot;</span>) </span>
+<span id="cb68-9"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb68-9" tabindex="-1"></a><span class="co"># Crop the land cover data to the focal conservation areas</span></span>
+<span id="cb68-10"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb68-10" tabindex="-1"></a>  comp_lc <span class="ot">&lt;-</span> </span>
+<span id="cb68-11"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb68-11" tabindex="-1"></a>    PinePisgah <span class="sc">%&gt;%</span></span>
+<span id="cb68-12"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb68-12" tabindex="-1"></a>      <span class="fu">st_transform</span>(<span class="dv">5070</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb68-13"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb68-13" tabindex="-1"></a>      <span class="fu">vect</span>() <span class="sc">%&gt;%</span> </span>
+<span id="cb68-14"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb68-14" tabindex="-1"></a>      <span class="fu">crop</span>(lc_sr, ., <span class="at">mask =</span> T)</span></code></pre></div>
+<div class="sourceCode" id="cb69"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb69-1"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb69-1" tabindex="-1"></a><span class="co"># Plot</span></span>
+<span id="cb69-2"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb69-2" tabindex="-1"></a>  PinePisgah <span class="sc">%&gt;%</span></span>
+<span id="cb69-3"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb69-3" tabindex="-1"></a>    <span class="fu">ggplot</span>() <span class="sc">+</span> <span class="fu">theme_void</span>() <span class="sc">+</span> </span>
+<span id="cb69-4"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb69-4" tabindex="-1"></a>      <span class="fu">geom_spatraster</span>(<span class="at">data =</span> comp_lc) <span class="sc">+</span></span>
+<span id="cb69-5"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb69-5" tabindex="-1"></a>      <span class="fu">geom_sf</span>(<span class="at">fill =</span> <span class="cn">NA</span>, <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb69-6"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb69-6" tabindex="-1"></a>     <span class="fu">geom_sf_label</span>(<span class="fu">aes</span>(<span class="at">label =</span> Name), </span>
+<span id="cb69-7"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb69-7" tabindex="-1"></a>                   <span class="at">position =</span> <span class="fu">position_nudge</span>(<span class="at">x =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="sc">-</span><span class="dv">2500</span>), </span>
+<span id="cb69-8"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb69-8" tabindex="-1"></a>                                             <span class="at">y =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">2000</span>, <span class="dv">500</span>))) <span class="sc">+</span> </span>
+<span id="cb69-9"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb69-9" tabindex="-1"></a>      <span class="fu">coord_sf</span>(<span class="at">crs =</span> <span class="dv">3857</span>) </span></code></pre></div>
+<div class="figure"><span style="display:block;" id="fig:unnamed-chunk-6"></span>
+<img src="03-RasterData_files/figure-html/unnamed-chunk-6-1.png" alt="Land cover classifications for two conservation areas near Unity Environmental University: Pineland state park, and the Pisgah Hill private/NGO nature reserve." width="672" />
+<p class="caption">
+Figure 3.5: Land cover classifications for two conservation areas near Unity Environmental University: Pineland state park, and the Pisgah Hill private/NGO nature reserve.
+</p>
+</div>
+<p>One can retrieve theland cover data for each conservation area from the NLCD raster with <em>terra</em> functions <code>vect</code> and <code>extract</code>:</p>
+<div class="sourceCode" id="cb70"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb70-1"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb70-1" tabindex="-1"></a><span class="co"># Extract and combine with Name column</span></span>
+<span id="cb70-2"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb70-2" tabindex="-1"></a>  pp_rawLC <span class="ot">&lt;-</span></span>
+<span id="cb70-3"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb70-3" tabindex="-1"></a>    <span class="fu">bind_rows</span>(  </span>
+<span id="cb70-4"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb70-4" tabindex="-1"></a>      <span class="co"># Extract land cover data for Pisgah Hill Preserve</span></span>
+<span id="cb70-5"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb70-5" tabindex="-1"></a>      padus_sf <span class="sc">%&gt;%</span></span>
+<span id="cb70-6"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb70-6" tabindex="-1"></a>        <span class="fu">filter</span>(<span class="fu">str_detect</span>(Name, <span class="st">&#39;Pisgah&#39;</span>), </span>
+<span id="cb70-7"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb70-7" tabindex="-1"></a>               Owner <span class="sc">!=</span> <span class="st">&#39;Private&#39;</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb70-8"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb70-8" tabindex="-1"></a>        <span class="fu">mutate</span>(<span class="at">Name =</span> <span class="st">&#39;Pisgah Hill&#39;</span>) <span class="sc">%&gt;%</span> </span>
+<span id="cb70-9"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb70-9" tabindex="-1"></a>        <span class="fu">st_transform</span>(<span class="dv">5070</span>) <span class="sc">%&gt;%</span>         </span>
+<span id="cb70-10"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb70-10" tabindex="-1"></a>        <span class="fu">vect</span>() <span class="sc">%&gt;%</span> </span>
+<span id="cb70-11"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb70-11" tabindex="-1"></a>        <span class="fu">extract</span>(lc_sr, ., <span class="at">cells =</span> T) <span class="sc">%&gt;%</span></span>
+<span id="cb70-12"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb70-12" tabindex="-1"></a>        <span class="fu">add_column</span>(<span class="at">Name =</span> <span class="st">&quot;Pisgah Hill&quot;</span>, <span class="at">.before =</span> <span class="dv">1</span>), </span>
+<span id="cb70-13"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb70-13" tabindex="-1"></a>      <span class="co"># Extract land cover data for Pineland Public Land</span></span>
+<span id="cb70-14"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb70-14" tabindex="-1"></a>      padus_sf <span class="sc">%&gt;%</span></span>
+<span id="cb70-15"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb70-15" tabindex="-1"></a>        <span class="fu">st_transform</span>(<span class="dv">5070</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb70-16"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb70-16" tabindex="-1"></a>        <span class="fu">filter</span>(Name <span class="sc">==</span> <span class="st">&#39;Pineland&#39;</span>) <span class="sc">%&gt;%</span> </span>
+<span id="cb70-17"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb70-17" tabindex="-1"></a>        <span class="fu">vect</span>() <span class="sc">%&gt;%</span> </span>
+<span id="cb70-18"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb70-18" tabindex="-1"></a>        <span class="fu">extract</span>(lc_sr, ., <span class="at">cells =</span> T) <span class="sc">%&gt;%</span></span>
+<span id="cb70-19"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb70-19" tabindex="-1"></a>        <span class="fu">add_column</span>(<span class="at">Name =</span> <span class="st">&quot;Pineland&quot;</span>, <span class="at">.before =</span> <span class="dv">1</span>)</span>
+<span id="cb70-20"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb70-20" tabindex="-1"></a>    ) <span class="sc">%&gt;%</span> <span class="fu">tibble</span>()</span></code></pre></div>
+<p>Now one can summarize land cover data by class within each conservation area.
+Here the proportions of each landscape are calculated and presented as a bar graph that compares the dominant land cover classes (Fig. <a href="raster-data-categorical-and-continuous-vegetation-data.html#fig:PropBarGraph">3.6</a>):</p>
+<div class="sourceCode" id="cb71"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb71-1"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb71-1" tabindex="-1"></a><span class="co"># Summarize  </span></span>
+<span id="cb71-2"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb71-2" tabindex="-1"></a>  pp_rawLC <span class="sc">%&gt;%</span></span>
+<span id="cb71-3"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb71-3" tabindex="-1"></a>    <span class="fu">group_by</span>(Name, Class) <span class="sc">%&gt;%</span></span>
+<span id="cb71-4"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb71-4" tabindex="-1"></a>    <span class="fu">summarize</span>(<span class="at">nCells =</span> <span class="fu">n</span>()) <span class="sc">%&gt;%</span></span>
+<span id="cb71-5"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb71-5" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">SqM =</span> nCells <span class="sc">*</span> <span class="dv">900</span>, </span>
+<span id="cb71-6"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb71-6" tabindex="-1"></a>           <span class="at">Ha =</span> SqM <span class="sc">*</span> <span class="fl">0.0001</span>, </span>
+<span id="cb71-7"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb71-7" tabindex="-1"></a>           <span class="at">Prop =</span> Ha <span class="sc">/</span> <span class="fu">sum</span>(Ha) ) <span class="sc">%&gt;%</span></span>
+<span id="cb71-8"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb71-8" tabindex="-1"></a><span class="co"># Limit to classes &gt; 2% of landscapes</span></span>
+<span id="cb71-9"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb71-9" tabindex="-1"></a>  <span class="fu">filter</span>(Prop <span class="sc">&gt;</span> <span class="fl">0.02</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb71-10"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb71-10" tabindex="-1"></a><span class="co"># Plot as a bar chart</span></span>
+<span id="cb71-11"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb71-11" tabindex="-1"></a>  <span class="fu">ggplot</span>() <span class="sc">+</span> <span class="fu">theme_bw</span>(<span class="dv">14</span>) <span class="sc">+</span></span>
+<span id="cb71-12"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb71-12" tabindex="-1"></a>  <span class="fu">geom_bar</span>(<span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">reorder</span>(Class, <span class="sc">-</span>Prop), </span>
+<span id="cb71-13"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb71-13" tabindex="-1"></a>               <span class="at">y =</span> Prop, </span>
+<span id="cb71-14"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb71-14" tabindex="-1"></a>               <span class="at">fill =</span> Name), </span>
+<span id="cb71-15"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb71-15" tabindex="-1"></a>           <span class="at">stat =</span> <span class="st">&#39;identity&#39;</span>, </span>
+<span id="cb71-16"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb71-16" tabindex="-1"></a>           <span class="at">position =</span> <span class="fu">position_dodge</span>()) <span class="sc">+</span></span>
+<span id="cb71-17"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb71-17" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Land cover classification&quot;</span>, </span>
+<span id="cb71-18"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb71-18" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">&quot;Proportion covered&quot;</span>) <span class="sc">+</span></span>
+<span id="cb71-19"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb71-19" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">&#39;inside&#39;</span>, </span>
+<span id="cb71-20"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb71-20" tabindex="-1"></a>        <span class="at">legend.position.inside =</span> <span class="fu">c</span>(<span class="fl">0.8</span>, <span class="fl">0.75</span>), </span>
+<span id="cb71-21"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb71-21" tabindex="-1"></a>        <span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">color =</span> <span class="st">&#39;black&#39;</span>), </span>
+<span id="cb71-22"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb71-22" tabindex="-1"></a>        <span class="at">panel.grid.major.x =</span> <span class="fu">element_blank</span>())</span></code></pre></div>
+<div class="figure"><span style="display:block;" id="fig:PropBarGraph"></span>
+<img src="03-RasterData_files/figure-html/PropBarGraph-1.png" alt="Proportion of two conservation areas near Unity Environmental University assigned to four land cover types in the NLCD." width="576" />
+<p class="caption">
+Figure 3.6: Proportion of two conservation areas near Unity Environmental University assigned to four land cover types in the NLCD.
+</p>
+</div>
+</div>
+</div>
+<div id="continuous-environmental-data" class="section level2 hasAnchor" number="3.2">
+<h2><span class="header-section-number">3.2</span> Continuous environmental data<a href="raster-data-categorical-and-continuous-vegetation-data.html#continuous-environmental-data" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Recall from the readings that raster data can also be <em>continuous</em>—each pixel is assigned a numeric value.
+Many types of continuous data are available from space-based earth observation systems that begin with the raw data for each electromagnetic wavelength (band) collected by individual sensors.
+For analysis, these raw data are often used to calculate an index that represents (or at least estimates) some ecological property of interest.
+There is a <a href="https://awesome-spectral-indices.github.io/awesome-spectral-indices/indices/">vast array of spectral indices</a> out there; purely for an example, this script uses the popular Normalized Differenced Vegetation Index (NDVI), which was mentioned in the readings.</p>
+<p>Recall also from the course readings that there are several options for remotely-sensed imagery available; again, purely for example purposes (and to be consistent with the resolution of data used above), this script uses data from <a href="https://science.nasa.gov/mission/landsat/">NASA’s Landsat program</a>.</p>
+<p>And finally, there are many ways to access remotely-sensed imagery, each with advantages and disadvantages that tend to become more or less important depending on the quirks of a specific project.
+The script here uses the <em>rsi</em> package, which allows one to both (1) pull raw imagery from freely-available <a href="https://stacspec.org/en">SpatioTemporal Asset Catalogs</a> and (2) calculate common spectral indices.</p>
+<div class="sourceCode" id="cb72"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb72-1"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb72-1" tabindex="-1"></a><span class="co"># Load Remote Sensing Imagery package</span></span>
+<span id="cb72-2"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb72-2" tabindex="-1"></a>  pacman<span class="sc">::</span><span class="fu">p_load</span>(rsi)</span></code></pre></div>
+<div id="fetch-landsat-multispectral-data" class="section level3 hasAnchor" number="3.2.1">
+<h3><span class="header-section-number">3.2.1</span> Fetch Landsat multispectral data<a href="raster-data-categorical-and-continuous-vegetation-data.html#fetch-landsat-multispectral-data" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p><em>rsi</em> provides several functions to retrieve remotely-sensed imagery.
+Each function can take a lot of arguments to customize the request sent to the cloud-based imagery servers, and all of these options can be overwhelming.
+The script below is parameterized to make a fairly specific request for generally clean data that serve the purpose of the example exercise.
+If this were a formal research context, the user must learn about each argument and understand how the data are being manipulated before being returned.</p>
+<p>This example retrieves Landsat data with the <code>get_landsat_imagery</code> function.
+Behind the scenes, <em>rsi</em> downloads raw image files—cropped to the defined AOI—and can stash them in a temporary folder on the local disk.
+This requires potentially handling a lot of data, but with the default stashing of raw imagery in a temp file, the data won’t take up disk space very long.</p>
+<p>Still, handling a lot of data can make this step quite slow, especially on slow Internet connections.
+<em>rsi</em> does the compositing locally, and thus downloads all available scenes within the given timeframe, even though the output is a single image.
+Two considerations to speed up data transfer include:</p>
+<ul>
+<li><p><em>Narrow time frame</em>. Here we want three seasons’ worth of data, but retrieving every image between the first spring date and last fall date is unnecessary.
+Making a separate call for each season helps limit what gets downloaded and generally makes the compositing more straightforward even if there is repeated script in the workflow.</p></li>
+<li><p><em>Specify bands</em>. The more bands requested, the slower the download. NDVI only requires two bands (Red and NearInfraRed, aka NIR). <code>landsat_band_mapping</code> identifies available bands; here we use it in the <code>asset_names</code> argument to request only Landsat bands 4 and 5 (for Red and NIR, respectively).</p></li>
+</ul>
+<div class="sourceCode" id="cb73"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb73-1"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb73-1" tabindex="-1"></a><span class="co"># Composite imagery for bands 4 (Red) and 5 (NIR)</span></span>
+<span id="cb73-2"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb73-2" tabindex="-1"></a><span class="co"># Spring 2026</span></span>
+<span id="cb73-3"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb73-3" tabindex="-1"></a>  spring_ls89 <span class="ot">&lt;-</span> </span>
+<span id="cb73-4"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb73-4" tabindex="-1"></a>    <span class="fu">get_landsat_imagery</span>(</span>
+<span id="cb73-5"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb73-5" tabindex="-1"></a>      aoi_sf,</span>
+<span id="cb73-6"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb73-6" tabindex="-1"></a>      <span class="at">start_date =</span> <span class="st">&quot;2026-04-01&quot;</span>,</span>
+<span id="cb73-7"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb73-7" tabindex="-1"></a>      <span class="at">end_date =</span> <span class="st">&quot;2026-04-15&quot;</span>,</span>
+<span id="cb73-8"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb73-8" tabindex="-1"></a>      <span class="at">platforms =</span> <span class="fu">c</span>(<span class="st">&quot;landsat-9&quot;</span>, <span class="st">&quot;landsat-8&quot;</span>),</span>
+<span id="cb73-9"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb73-9" tabindex="-1"></a>      <span class="at">output_filename =</span> <span class="fu">tempfile</span>(<span class="at">fileext =</span> <span class="st">&quot;.tif&quot;</span>),</span>
+<span id="cb73-10"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb73-10" tabindex="-1"></a>      <span class="at">asset_names =</span> landsat_band_mapping<span class="sc">$</span>planetary_computer_v1[<span class="fu">c</span>(<span class="dv">4</span>,<span class="dv">5</span>)],</span>
+<span id="cb73-11"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb73-11" tabindex="-1"></a>      <span class="at">mask_function =</span> landsat_mask_function, </span>
+<span id="cb73-12"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb73-12" tabindex="-1"></a>      <span class="at">composite_function =</span> <span class="st">&#39;median&#39;</span> )</span>
+<span id="cb73-13"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb73-13" tabindex="-1"></a><span class="co"># Summer 2026</span></span>
+<span id="cb73-14"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb73-14" tabindex="-1"></a>  summer_ls89 <span class="ot">&lt;-</span> </span>
+<span id="cb73-15"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb73-15" tabindex="-1"></a>    <span class="fu">get_landsat_imagery</span>(</span>
+<span id="cb73-16"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb73-16" tabindex="-1"></a>      aoi_sf,</span>
+<span id="cb73-17"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb73-17" tabindex="-1"></a>      <span class="at">start_date =</span> <span class="st">&quot;2026-06-15&quot;</span>,</span>
+<span id="cb73-18"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb73-18" tabindex="-1"></a>      <span class="at">end_date =</span> <span class="st">&quot;2026-07-15&quot;</span>,</span>
+<span id="cb73-19"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb73-19" tabindex="-1"></a>      <span class="at">platforms =</span> <span class="fu">c</span>(<span class="st">&quot;landsat-9&quot;</span>, <span class="st">&quot;landsat-8&quot;</span>),</span>
+<span id="cb73-20"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb73-20" tabindex="-1"></a>      <span class="at">output_filename =</span> <span class="fu">tempfile</span>(<span class="at">fileext =</span> <span class="st">&quot;.tif&quot;</span>),</span>
+<span id="cb73-21"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb73-21" tabindex="-1"></a>      <span class="at">asset_names =</span> landsat_band_mapping<span class="sc">$</span>planetary_computer_v1[<span class="fu">c</span>(<span class="dv">4</span>,<span class="dv">5</span>)],</span>
+<span id="cb73-22"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb73-22" tabindex="-1"></a>      <span class="at">mask_function =</span> landsat_mask_function, </span>
+<span id="cb73-23"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb73-23" tabindex="-1"></a>      <span class="at">composite_function =</span> <span class="st">&#39;median&#39;</span> )</span>
+<span id="cb73-24"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb73-24" tabindex="-1"></a><span class="co"># Autumn 2026</span></span>
+<span id="cb73-25"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb73-25" tabindex="-1"></a>  fall_ls89 <span class="ot">&lt;-</span> </span>
+<span id="cb73-26"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb73-26" tabindex="-1"></a>    <span class="fu">get_landsat_imagery</span>(</span>
+<span id="cb73-27"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb73-27" tabindex="-1"></a>      aoi_sf,</span>
+<span id="cb73-28"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb73-28" tabindex="-1"></a>      <span class="at">start_date =</span> <span class="st">&quot;2026-10-10&quot;</span>,</span>
+<span id="cb73-29"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb73-29" tabindex="-1"></a>      <span class="at">end_date =</span> <span class="st">&quot;2026-11-11&quot;</span>,</span>
+<span id="cb73-30"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb73-30" tabindex="-1"></a>      <span class="at">platforms =</span> <span class="fu">c</span>(<span class="st">&quot;landsat-9&quot;</span>, <span class="st">&quot;landsat-8&quot;</span>),</span>
+<span id="cb73-31"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb73-31" tabindex="-1"></a>      <span class="at">output_filename =</span> <span class="fu">tempfile</span>(<span class="at">fileext =</span> <span class="st">&quot;.tif&quot;</span>),</span>
+<span id="cb73-32"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb73-32" tabindex="-1"></a>      <span class="at">asset_names =</span> landsat_band_mapping<span class="sc">$</span>planetary_computer_v1[<span class="fu">c</span>(<span class="dv">4</span>,<span class="dv">5</span>)],</span>
+<span id="cb73-33"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb73-33" tabindex="-1"></a>      <span class="at">mask_function =</span> landsat_mask_function, </span>
+<span id="cb73-34"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb73-34" tabindex="-1"></a>      <span class="at">composite_function =</span> <span class="st">&#39;median&#39;</span> )</span></code></pre></div>
+</div>
+<div id="calculate-vegetation-index" class="section level3 hasAnchor" number="3.2.2">
+<h3><span class="header-section-number">3.2.2</span> Calculate vegetation index<a href="raster-data-categorical-and-continuous-vegetation-data.html#calculate-vegetation-index" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>The objects defined above are not the raster data themselves, but connections to the imagery stashed in the temp folder.
+To work with them as raster data, one must specifically bring them into the <strong>R</strong> session; here, using <code>terra::rast</code>.<a href="#fn2" class="footnote-ref" id="fnref2"><sup>2</sup></a></p>
+<div class="sourceCode" id="cb74"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb74-1"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb74-1" tabindex="-1"></a><span class="co"># load into session (from temp folder) as spatRaster</span></span>
+<span id="cb74-2"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb74-2" tabindex="-1"></a>  spring_bands <span class="ot">&lt;-</span> <span class="fu">rast</span>(spring_ls89)</span>
+<span id="cb74-3"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb74-3" tabindex="-1"></a>  summer_bands <span class="ot">&lt;-</span> <span class="fu">rast</span>(summer_ls89)</span>
+<span id="cb74-4"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb74-4" tabindex="-1"></a>  fall_bands <span class="ot">&lt;-</span> <span class="fu">rast</span>(fall_ls89)</span></code></pre></div>
+<p>A shortcut <em>rsi</em> provides is a connection to the spectral database <a href="https://awesome-spectral-indices.github.io/awesome-spectral-indices/indices/">Awesome Spectral Indices</a> via the function <code>spectral_indices</code>, which retrieves the information necessary to calculate each of the available indices.
+Creating the object <code>NDVI</code> allows the information from ASI to be provided as an argument to the <em>rsi</em> function <code>calculate_indices</code>, which is applied here to each seasons’ composite rasters for Landsat bands 4 and 5:</p>
+<div class="sourceCode" id="cb75"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb75-1"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb75-1" tabindex="-1"></a><span class="co"># Define desired spectral indices</span></span>
+<span id="cb75-2"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb75-2" tabindex="-1"></a>  asi <span class="ot">=</span> <span class="fu">spectral_indices</span>(<span class="at">download_indices =</span> <span class="cn">TRUE</span>) <span class="co"># all indices rsi can do</span></span>
+<span id="cb75-3"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb75-3" tabindex="-1"></a>  NDVI <span class="ot">=</span> asi[asi<span class="sc">$</span>short_name <span class="sc">==</span> <span class="st">&quot;NDVI&quot;</span>, ] <span class="co"># get info rsi needs for NDVI</span></span>
+<span id="cb75-4"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb75-4" tabindex="-1"></a></span>
+<span id="cb75-5"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb75-5" tabindex="-1"></a><span class="co"># Calculate NDVI and stash in temp folder (can also save locally)</span></span>
+<span id="cb75-6"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb75-6" tabindex="-1"></a>  spr_vi <span class="ot">&lt;-</span> </span>
+<span id="cb75-7"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb75-7" tabindex="-1"></a>    <span class="fu">calculate_indices</span>(</span>
+<span id="cb75-8"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb75-8" tabindex="-1"></a>      spring_bands,</span>
+<span id="cb75-9"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb75-9" tabindex="-1"></a>      NDVI,</span>
+<span id="cb75-10"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb75-10" tabindex="-1"></a>      <span class="at">output_filename =</span> <span class="fu">tempfile</span>(<span class="at">fileext =</span> <span class="st">&quot;.tif&quot;</span>),</span>
+<span id="cb75-11"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb75-11" tabindex="-1"></a>      <span class="at">overwrite =</span> T) </span>
+<span id="cb75-12"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb75-12" tabindex="-1"></a>  sum_vi <span class="ot">&lt;-</span> </span>
+<span id="cb75-13"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb75-13" tabindex="-1"></a>    <span class="fu">calculate_indices</span>(</span>
+<span id="cb75-14"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb75-14" tabindex="-1"></a>      summer_bands,</span>
+<span id="cb75-15"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb75-15" tabindex="-1"></a>      NDVI,</span>
+<span id="cb75-16"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb75-16" tabindex="-1"></a>      <span class="at">output_filename =</span> <span class="fu">tempfile</span>(<span class="at">fileext =</span> <span class="st">&quot;.tif&quot;</span>),</span>
+<span id="cb75-17"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb75-17" tabindex="-1"></a>      <span class="at">overwrite =</span> T) </span>
+<span id="cb75-18"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb75-18" tabindex="-1"></a>  fall_vi <span class="ot">&lt;-</span> </span>
+<span id="cb75-19"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb75-19" tabindex="-1"></a>    <span class="fu">calculate_indices</span>(</span>
+<span id="cb75-20"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb75-20" tabindex="-1"></a>      fall_bands,</span>
+<span id="cb75-21"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb75-21" tabindex="-1"></a>      NDVI,</span>
+<span id="cb75-22"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb75-22" tabindex="-1"></a>      <span class="at">output_filename =</span> <span class="fu">tempfile</span>(<span class="at">fileext =</span> <span class="st">&quot;.tif&quot;</span>),</span>
+<span id="cb75-23"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb75-23" tabindex="-1"></a>      <span class="at">overwrite =</span> T) </span></code></pre></div>
+<p>Again, the objects created above are connections to the NVDI <code>.tif</code> files in the temp folder and need to be specifically brought into the <strong>R</strong> environment as raster data.<a href="#fn3" class="footnote-ref" id="fnref3"><sup>3</sup></a>
+In doing this, one can build a multi-layer raster file that stores each season as a named layer in a single raster:</p>
+<div class="sourceCode" id="cb76"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb76-1"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb76-1" tabindex="-1"></a><span class="co"># retrieve NDVI from temp folder, create multi-layer raster file to save locally  </span></span>
+<span id="cb76-2"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb76-2" tabindex="-1"></a>ndvi <span class="ot">&lt;-</span> <span class="fu">rast</span>(spr_vi)              <span class="co"># Initiate with first layer</span></span>
+<span id="cb76-3"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb76-3" tabindex="-1"></a><span class="fu">names</span>(ndvi) <span class="ot">&lt;-</span> <span class="st">&quot;Spring&quot;</span>                <span class="co"># rename with specific season</span></span>
+<span id="cb76-4"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb76-4" tabindex="-1"></a>ndvi<span class="sc">$</span>Summer <span class="ot">&lt;-</span> <span class="fu">rast</span>(sum_vi)      <span class="co"># attach second layer to assigned name</span></span>
+<span id="cb76-5"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb76-5" tabindex="-1"></a>ndvi<span class="sc">$</span>Fall <span class="ot">&lt;-</span> <span class="fu">rast</span>(fall_vi)      <span class="co"># attach second layer to assigned name</span></span></code></pre></div>
+<p>When multiple layers are stored in a single spatRaster object, <code>plot</code> automatically shows them all:</p>
+<div class="sourceCode" id="cb77"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb77-1"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb77-1" tabindex="-1"></a><span class="co"># sneak a peek </span></span>
+<span id="cb77-2"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb77-2" tabindex="-1"></a>  <span class="fu">plot</span>(ndvi)</span></code></pre></div>
+<p><img src="03-RasterData_files/figure-html/unnamed-chunk-13-1.png" alt="" width="672" /></p>
+<p>These NDVI data are what we ultimately wanted; while data so far have been stashed in the temp folder, now we can properly write the multi-layer NDVI raster to the local disk:</p>
+<div class="sourceCode" id="cb78"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb78-1"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb78-1" tabindex="-1"></a><span class="co"># save to disk</span></span>
+<span id="cb78-2"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb78-2" tabindex="-1"></a><span class="fu">writeRaster</span>(ndvi, <span class="at">file =</span> <span class="st">&quot;./landsat_ndvi.tif&quot;</span>, <span class="at">overwrite=</span>T)</span></code></pre></div>
+</div>
+<div id="apply-continuous-data" class="section level3 hasAnchor" number="3.2.3">
+<h3><span class="header-section-number">3.2.3</span> Apply continuous data<a href="raster-data-categorical-and-continuous-vegetation-data.html#apply-continuous-data" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>One can combine data types to address more specific research questions.
+For example, <em>How does NDVI change over the seasons for different forest types?</em> And to go even further, <em>Do these seasonal, forest type-specific trends vary between different tracts in the landscape?</em></p>
+<p>To address these questions, focus again on the Pineland/Pisgah Hill comparison.
+Get the land cover information for each tract in the vector format:</p>
+<div class="sourceCode" id="cb79"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb79-1"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb79-1" tabindex="-1"></a>pp_lc <span class="ot">&lt;-</span>   </span>
+<span id="cb79-2"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb79-2" tabindex="-1"></a>  lc_sf  <span class="sc">%&gt;%</span></span>
+<span id="cb79-3"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb79-3" tabindex="-1"></a>    <span class="fu">st_intersection</span>(PinePisgah)</span>
+<span id="cb79-4"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb79-4" tabindex="-1"></a></span>
+<span id="cb79-5"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb79-5" tabindex="-1"></a>pp_lc <span class="sc">%&gt;%</span></span>
+<span id="cb79-6"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb79-6" tabindex="-1"></a>  <span class="fu">ggplot</span>() <span class="sc">+</span> <span class="fu">theme_void</span>() <span class="sc">+</span></span>
+<span id="cb79-7"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb79-7" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="fu">aes</span>(<span class="at">fill =</span> Class)) <span class="sc">+</span></span>
+<span id="cb79-8"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb79-8" tabindex="-1"></a>    <span class="co"># some ggplot wizardry to hack labels:</span></span>
+<span id="cb79-9"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb79-9" tabindex="-1"></a>     <span class="fu">geom_sf_label</span>(<span class="at">data =</span> . <span class="sc">%&gt;%</span></span>
+<span id="cb79-10"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb79-10" tabindex="-1"></a>                     <span class="fu">group_by</span>(Name) <span class="sc">%&gt;%</span></span>
+<span id="cb79-11"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb79-11" tabindex="-1"></a>                     <span class="fu">slice</span>(<span class="dv">1</span>) , </span>
+<span id="cb79-12"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb79-12" tabindex="-1"></a>                   <span class="fu">aes</span>(<span class="at">label =</span> Name), </span>
+<span id="cb79-13"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb79-13" tabindex="-1"></a>                   <span class="at">position =</span> <span class="fu">position_nudge</span>(<span class="at">x =</span> <span class="fu">c</span>(<span class="dv">000</span>, <span class="sc">-</span><span class="dv">500</span>), </span>
+<span id="cb79-14"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb79-14" tabindex="-1"></a>                                             <span class="at">y =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">2500</span>, <span class="dv">1500</span>)))</span></code></pre></div>
+<div class="figure"><span style="display:block;" id="fig:unnamed-chunk-15"></span>
+<img src="03-RasterData_files/figure-html/unnamed-chunk-15-1.png" alt="Categorical land cover classifications for two conservation areas near Unity Environmental University." width="576" />
+<p class="caption">
+Figure 3.7: Categorical land cover classifications for two conservation areas near Unity Environmental University.
+</p>
+</div>
+<p>The <code>extract</code> function accepts an optional argument, <code>fun</code>, that allows one to define one or more specific function(s) that will be used to return summaries of raster data retrieved from within the vector polygons, instead of simply returning each pixel’s value.
+Here, the NDVI data are summarized as mean and standard deviation (with <code>mean</code> and <code>sd</code>, respectively) for each land cover type in both conservation areas.
+Binding the results with the original categories assigned in the vector data provide the columns of information one needs to interpret the summarized data:</p>
+<div class="sourceCode" id="cb80"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb80-1"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb80-1" tabindex="-1"></a>pp_lc_sum <span class="ot">&lt;-</span></span>
+<span id="cb80-2"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb80-2" tabindex="-1"></a>  pp_lc <span class="sc">%&gt;%</span></span>
+<span id="cb80-3"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb80-3" tabindex="-1"></a>    <span class="fu">vect</span>() <span class="sc">%&gt;%</span>  <span class="co"># convert to terra format</span></span>
+<span id="cb80-4"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb80-4" tabindex="-1"></a>    <span class="fu">extract</span>(ndvi, ., </span>
+<span id="cb80-5"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb80-5" tabindex="-1"></a>            <span class="at">fun =</span> <span class="fu">c</span>(<span class="st">&#39;mean&#39;</span>,<span class="st">&#39;sd&#39;</span>)) <span class="sc">%&gt;%</span>   <span class="co"># summarize functions</span></span>
+<span id="cb80-6"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb80-6" tabindex="-1"></a>    <span class="fu">cbind</span>(<span class="fu">vect</span>(pp_lc)) <span class="sc">%&gt;%</span>    <span class="co"># bind NDVI summary stats to categorical data</span></span>
+<span id="cb80-7"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb80-7" tabindex="-1"></a>    <span class="fu">filter</span>(<span class="fu">str_detect</span>(Class, <span class="st">&#39;Forest&#39;</span>))  <span class="co"># Focus on the forests</span></span>
+<span id="cb80-8"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb80-8" tabindex="-1"></a></span>
+<span id="cb80-9"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb80-9" tabindex="-1"></a>pp_lc_sum <span class="sc">%&gt;%</span></span>
+<span id="cb80-10"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb80-10" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(<span class="fu">where</span>(is.numeric), <span class="sc">~</span> <span class="fu">round</span>(.x, <span class="dv">2</span>))) <span class="sc">%&gt;%</span></span>
+<span id="cb80-11"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb80-11" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>()</span></code></pre></div>
+<table style="width:100%;">
+<caption><span id="tab:unnamed-chunk-16">Table 3.3: </span>Snippet of summarized NDVI in forested areas of conservation areas by season.</caption>
+<colgroup>
+<col width="3%" />
+<col width="12%" />
+<col width="12%" />
+<col width="10%" />
+<col width="10%" />
+<col width="10%" />
+<col width="8%" />
+<col width="18%" />
+<col width="12%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="right">ID</th>
+<th align="right">mean_Spring</th>
+<th align="right">mean_Summer</th>
+<th align="right">mean_Fall</th>
+<th align="right">sd_Spring</th>
+<th align="right">sd_Summer</th>
+<th align="right">sd_Fall</th>
+<th align="left">Class</th>
+<th align="left">Name</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="right">4</td>
+<td align="right">0.51</td>
+<td align="right">0.89</td>
+<td align="right">0.66</td>
+<td align="right">0.07</td>
+<td align="right">0.02</td>
+<td align="right">0.06</td>
+<td align="left">Deciduous Forest</td>
+<td align="left">Pineland</td>
+</tr>
+<tr class="even">
+<td align="right">5</td>
+<td align="right">0.66</td>
+<td align="right">0.87</td>
+<td align="right">0.76</td>
+<td align="right">0.06</td>
+<td align="right">0.02</td>
+<td align="right">0.05</td>
+<td align="left">Evergreen Forest</td>
+<td align="left">Pineland</td>
+</tr>
+<tr class="odd">
+<td align="right">6</td>
+<td align="right">0.62</td>
+<td align="right">0.89</td>
+<td align="right">0.70</td>
+<td align="right">0.08</td>
+<td align="right">0.01</td>
+<td align="right">0.05</td>
+<td align="left">Mixed Forest</td>
+<td align="left">Pineland</td>
+</tr>
+<tr class="even">
+<td align="right">14</td>
+<td align="right">0.56</td>
+<td align="right">0.89</td>
+<td align="right">0.67</td>
+<td align="right">0.06</td>
+<td align="right">0.01</td>
+<td align="right">0.03</td>
+<td align="left">Deciduous Forest</td>
+<td align="left">Pisgah Hill</td>
+</tr>
+<tr class="odd">
+<td align="right">15</td>
+<td align="right">0.69</td>
+<td align="right">0.87</td>
+<td align="right">0.74</td>
+<td align="right">0.07</td>
+<td align="right">0.03</td>
+<td align="right">0.04</td>
+<td align="left">Evergreen Forest</td>
+<td align="left">Pisgah Hill</td>
+</tr>
+<tr class="even">
+<td align="right">16</td>
+<td align="right">0.64</td>
+<td align="right">0.89</td>
+<td align="right">0.70</td>
+<td align="right">0.07</td>
+<td align="right">0.02</td>
+<td align="right">0.04</td>
+<td align="left">Mixed Forest</td>
+<td align="left">Pisgah Hill</td>
+</tr>
+</tbody>
+</table>
+<p>One can use <code>tidyverse</code> functions to re-organize and visualize the summarized data, to plot changes in NDVI over the course of three seasons by forest type and conservation area:</p>
+<div class="sourceCode" id="cb81"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb81-1"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb81-1" tabindex="-1"></a>pp_lc_sum <span class="sc">%&gt;%</span></span>
+<span id="cb81-2"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb81-2" tabindex="-1"></a>  <span class="co"># First: use 3 dplyr functions to wrangle NDVI summary data</span></span>
+<span id="cb81-3"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb81-3" tabindex="-1"></a>  <span class="co"># from terra&#39;s wide format into long format for ggplot</span></span>
+<span id="cb81-4"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb81-4" tabindex="-1"></a>    <span class="fu">pivot_longer</span>(<span class="at">names_to =</span> <span class="st">&#39;col&#39;</span>, </span>
+<span id="cb81-5"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb81-5" tabindex="-1"></a>                 <span class="at">values_to =</span> <span class="st">&#39;value&#39;</span>, </span>
+<span id="cb81-6"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb81-6" tabindex="-1"></a>                 <span class="at">cols =</span> <span class="fu">c</span>(mean_Spring<span class="sc">:</span>sd_Fall)) <span class="sc">%&gt;%</span></span>
+<span id="cb81-7"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb81-7" tabindex="-1"></a>    <span class="fu">separate</span>(col, <span class="at">into =</span> <span class="fu">c</span>(<span class="st">&#39;type&#39;</span>, <span class="st">&#39;Season&#39;</span>), <span class="at">sep =</span> <span class="st">&#39;_&#39;</span> ) <span class="sc">%&gt;%</span></span>
+<span id="cb81-8"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb81-8" tabindex="-1"></a>    <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> type, </span>
+<span id="cb81-9"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb81-9" tabindex="-1"></a>                <span class="at">values_from =</span> value) <span class="sc">%&gt;%</span></span>
+<span id="cb81-10"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb81-10" tabindex="-1"></a>  <span class="co"># Second: Further wrangling to make the plot intuitive to read</span></span>
+<span id="cb81-11"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb81-11" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">Season =</span> <span class="fu">factor</span>(Season, </span>
+<span id="cb81-12"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb81-12" tabindex="-1"></a>                           <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">&#39;Spring&#39;</span>, <span class="st">&#39;Summer&#39;</span>, <span class="st">&#39;Fall&#39;</span>))) <span class="sc">%&gt;%</span></span>
+<span id="cb81-13"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb81-13" tabindex="-1"></a>  <span class="co"># Third: Create the plot</span></span>
+<span id="cb81-14"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb81-14" tabindex="-1"></a>    <span class="fu">ggplot</span>() <span class="sc">+</span> <span class="fu">theme_bw</span>(<span class="dv">14</span>) <span class="sc">+</span></span>
+<span id="cb81-15"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb81-15" tabindex="-1"></a>      <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">x =</span> Season, <span class="at">y =</span> mean,</span>
+<span id="cb81-16"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb81-16" tabindex="-1"></a>                    <span class="at">color =</span> Name, <span class="at">group =</span> Name), </span>
+<span id="cb81-17"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb81-17" tabindex="-1"></a>                <span class="at">position =</span> <span class="fu">position_dodge</span>(<span class="at">width =</span> <span class="fl">0.25</span>))<span class="sc">+</span></span>
+<span id="cb81-18"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb81-18" tabindex="-1"></a>      <span class="fu">geom_errorbar</span>(<span class="fu">aes</span>(<span class="at">x =</span> Season, <span class="at">color =</span> Name,</span>
+<span id="cb81-19"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb81-19" tabindex="-1"></a>                        <span class="at">ymin =</span> mean <span class="sc">-</span> sd,</span>
+<span id="cb81-20"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb81-20" tabindex="-1"></a>                        <span class="at">ymax =</span> mean <span class="sc">+</span> sd),</span>
+<span id="cb81-21"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb81-21" tabindex="-1"></a>                    <span class="at">position =</span> <span class="fu">position_dodge</span>(<span class="at">width =</span> <span class="fl">0.25</span>),</span>
+<span id="cb81-22"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb81-22" tabindex="-1"></a>                    <span class="at">width =</span> <span class="fl">0.5</span>    ) <span class="sc">+</span></span>
+<span id="cb81-23"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb81-23" tabindex="-1"></a>      <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">x =</span> Season, <span class="at">y =</span> mean, </span>
+<span id="cb81-24"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb81-24" tabindex="-1"></a>                     <span class="at">shape =</span> Name, <span class="at">fill =</span> Name), </span>
+<span id="cb81-25"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb81-25" tabindex="-1"></a>                 <span class="at">color =</span> <span class="st">&#39;grey50&#39;</span>, <span class="at">size =</span> <span class="dv">4</span>,</span>
+<span id="cb81-26"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb81-26" tabindex="-1"></a>                 <span class="at">position =</span> <span class="fu">position_dodge</span>(<span class="at">width =</span> <span class="fl">0.25</span>)) <span class="sc">+</span></span>
+<span id="cb81-27"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb81-27" tabindex="-1"></a>      <span class="fu">labs</span>(<span class="at">y =</span> <span class="st">&quot;Greenness (NDVI)&quot;</span>) <span class="sc">+</span></span>
+<span id="cb81-28"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb81-28" tabindex="-1"></a>      <span class="fu">scale_shape_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="dv">21</span><span class="sc">:</span><span class="dv">24</span>)) <span class="sc">+</span></span>
+<span id="cb81-29"><a href="raster-data-categorical-and-continuous-vegetation-data.html#cb81-29" tabindex="-1"></a>      <span class="fu">facet_wrap</span>(<span class="sc">~</span>Class)</span></code></pre></div>
+<div class="figure"><span style="display:block;" id="fig:NDVItypes"></span>
+<img src="03-RasterData_files/figure-html/NDVItypes-1.png" alt="Seasonal trends in NDVI values for three forest types in two conservation areas near Unity Environmental University." width="768" />
+<p class="caption">
+Figure 3.8: Seasonal trends in NDVI values for three forest types in two conservation areas near Unity Environmental University.
+</p>
+</div>
+<p>The result is a pretty straightforward visualization of deceptively complex data to answer an ecological question—<em>How does greenness in different forest types in different locations change with the seasons?</em></p>
+<p>Given that the point of this exercise is to demonstrate how thing work, the answers aren’t too surprising: Forests are greenest—thus, presumably, doing the most photosynthesis—in the summer, and evergreen forests are greener than deciduous forests in the spring and fall—presumably because the latter lost their leaves.
+We can also conclude there doesn’t seem to be very much difference between the two conservation areas.</p>
+<p>But don’t forget the data that went into Fig. <a href="raster-data-categorical-and-continuous-vegetation-data.html#fig:NDVItypes">3.8</a> were initially collected over multiple days from sophisticated satellites orbiting over 400 miles (700 km) above the forests they were focused on.
+With just a few lines of <strong>R</strong> script, one can take 6963 composited pixel-level data points from the remotely-sensed data to create simple graphs.</p>
+
+</div>
+</div>
+</div>
+<div class="footnotes">
+<hr />
+<ol start="2">
+<li id="fn2"><p>While this might seem like an unnecessary step, it saves one from having to deal with the awkward filenames involved with downloading and handling multiple remotely-sensed images.<a href="raster-data-categorical-and-continuous-vegetation-data.html#fnref2" class="footnote-back">↩︎</a></p></li>
+<li id="fn3"><p>If for whatever reason one wants to keep these data, one can assign a specific path and name in the <code>output_filename</code> argument.<a href="raster-data-categorical-and-continuous-vegetation-data.html#fnref3" class="footnote-back">↩︎</a></p></li>
+</ol>
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="VecDat.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+<a href="identify-describe-iaps.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": false,
+    "facebook": true,
+    "twitter": true,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": "https://github.com/rstudio/bookdown-demo/edit/master/03-RasterData.Rmd",
+    "text": "Edit"
+  },
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": ["SNRM610CourseProject.pdf", "SNRM610CourseProject.epub"],
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "section",
+    "scroll_highlight": true
+  }
+});
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+</body>
+
+</html>

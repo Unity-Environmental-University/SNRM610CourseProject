@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Week 2 Vector data: Protected lands ownership | SNRM 610 Course Project</title>
+  <meta name="description" content="Week 2 Vector data: Protected lands ownership | SNRM 610 Course Project" />
+  <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="Week 2 Vector data: Protected lands ownership | SNRM 610 Course Project" />
+  <meta property="og:type" content="book" />
+  
+  
+  
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Week 2 Vector data: Protected lands ownership | SNRM 610 Course Project" />
+  
+  
+  
+
+
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="AaL.html"/>
+<link rel="next" href="raster-data-categorical-and-continuous-vegetation-data.html"/>
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+
+
+<style type="text/css">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+<style type="text/css">
+/* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}
+</style>
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li><a href="./">SNRM 610 Landscape Ecology</a></li>
+
+<li class="divider"></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>Introduction to the Course Project</a>
+<ul>
+<li class="chapter" data-level="0.1" data-path="index.html"><a href="index.html#the-landscape-action-plan"><i class="fa fa-check"></i><b>0.1</b> The Landscape Action Plan</a>
+<ul>
+<li class="chapter" data-level="0.1.1" data-path="index.html"><a href="index.html#scenario"><i class="fa fa-check"></i><b>0.1.1</b> Scenario</a></li>
+<li class="chapter" data-level="0.1.2" data-path="index.html"><a href="index.html#key-components"><i class="fa fa-check"></i><b>0.1.2</b> Key components</a></li>
+<li class="chapter" data-level="0.1.3" data-path="index.html"><a href="index.html#final-deliverables"><i class="fa fa-check"></i><b>0.1.3</b> Final Deliverables</a></li>
+</ul></li>
+<li class="chapter" data-level="0.2" data-path="index.html"><a href="index.html#getting-started-with-r"><i class="fa fa-check"></i><b>0.2</b> Getting started with <strong>R</strong></a>
+<ul>
+<li class="chapter" data-level="0.2.1" data-path="index.html"><a href="index.html#PackCheckChunk"><i class="fa fa-check"></i><b>0.2.1</b> Install required packages</a></li>
+<li class="chapter" data-level="0.2.2" data-path="index.html"><a href="index.html#syntax"><i class="fa fa-check"></i><b>0.2.2</b> Syntax</a></li>
+<li class="chapter" data-level="0.2.3" data-path="index.html"><a href="index.html#r-markdown"><i class="fa fa-check"></i><b>0.2.3</b> R Markdown</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="1" data-path="AaL.html"><a href="AaL.html"><i class="fa fa-check"></i><b>1</b> Adopt-a-Landscape</a>
+<ul>
+<li class="chapter" data-level="1.1" data-path="AaL.html"><a href="AaL.html#choosing-your-landscape"><i class="fa fa-check"></i><b>1.1</b> Choosing your landscape</a></li>
+<li class="chapter" data-level="1.2" data-path="AaL.html"><a href="AaL.html#create-an-aoi-from-a-point"><i class="fa fa-check"></i><b>1.2</b> Create an AOI from a point</a>
+<ul>
+<li class="chapter" data-level="1.2.1" data-path="AaL.html"><a href="AaL.html#aoi-from-known-point-coordinates"><i class="fa fa-check"></i><b>1.2.1</b> AOI from known point coordinates</a></li>
+<li class="chapter" data-level="1.2.2" data-path="AaL.html"><a href="AaL.html#aoi-from-a-place-name-lookup"><i class="fa fa-check"></i><b>1.2.2</b> AOI from a place-name lookup</a></li>
+<li class="chapter" data-level="1.2.3" data-path="AaL.html"><a href="AaL.html#circular-aoi-as-square"><i class="fa fa-check"></i><b>1.2.3</b> Circular AOI as square</a></li>
+<li class="chapter" data-level="1.2.4" data-path="AaL.html"><a href="AaL.html#query-aoi-details"><i class="fa fa-check"></i><b>1.2.4</b> Query AOI details</a></li>
+<li class="chapter" data-level="1.2.5" data-path="AaL.html"><a href="AaL.html#write-aoi-to-geopackage-on-disk"><i class="fa fa-check"></i><b>1.2.5</b> Write AOI to Geopackage on disk</a></li>
+</ul></li>
+<li class="chapter" data-level="1.3" data-path="AaL.html"><a href="AaL.html#visualize-aoi-on-map"><i class="fa fa-check"></i><b>1.3</b> Visualize AOI on map</a>
+<ul>
+<li class="chapter" data-level="1.3.1" data-path="AaL.html"><a href="AaL.html#tweak-coordinates-for-request"><i class="fa fa-check"></i><b>1.3.1</b> Tweak coordinates for request</a></li>
+<li class="chapter" data-level="1.3.2" data-path="AaL.html"><a href="AaL.html#complete-imagery-request"><i class="fa fa-check"></i><b>1.3.2</b> Complete imagery request</a></li>
+<li class="chapter" data-level="1.3.3" data-path="AaL.html"><a href="AaL.html#view-and-save"><i class="fa fa-check"></i><b>1.3.3</b> View and save</a></li>
+<li class="chapter" data-level="1.3.4" data-path="AaL.html"><a href="AaL.html#note-on-aoi-revisions"><i class="fa fa-check"></i><b>1.3.4</b> Note on AOI revisions</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="2" data-path="VecDat.html"><a href="VecDat.html"><i class="fa fa-check"></i><b>2</b> Vector data: Protected lands ownership</a>
+<ul>
+<li class="chapter" data-level="2.1" data-path="VecDat.html"><a href="VecDat.html#fetch-and-process-pad-us-data"><i class="fa fa-check"></i><b>2.1</b> Fetch and process PAD-US data</a></li>
+<li class="chapter" data-level="2.2" data-path="VecDat.html"><a href="VecDat.html#summarize-land-tenure"><i class="fa fa-check"></i><b>2.2</b> Summarize land tenure</a>
+<ul>
+<li class="chapter" data-level="2.2.1" data-path="VecDat.html"><a href="VecDat.html#view-and-clean-data"><i class="fa fa-check"></i><b>2.2.1</b> View and clean data</a></li>
+<li class="chapter" data-level="2.2.2" data-path="VecDat.html"><a href="VecDat.html#summarize-land-ownership"><i class="fa fa-check"></i><b>2.2.2</b> Summarize land ownership</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="raster-data-categorical-and-continuous-vegetation-data.html"><a href="raster-data-categorical-and-continuous-vegetation-data.html"><i class="fa fa-check"></i><b>3</b> Raster data: Categorical and continuous vegetation data</a>
+<ul>
+<li class="chapter" data-level="3.1" data-path="raster-data-categorical-and-continuous-vegetation-data.html"><a href="raster-data-categorical-and-continuous-vegetation-data.html#categorical-land-cover-data"><i class="fa fa-check"></i><b>3.1</b> Categorical land cover data</a>
+<ul>
+<li class="chapter" data-level="3.1.1" data-path="raster-data-categorical-and-continuous-vegetation-data.html"><a href="raster-data-categorical-and-continuous-vegetation-data.html#summarize-land-cover"><i class="fa fa-check"></i><b>3.1.1</b> Summarize land cover</a></li>
+<li class="chapter" data-level="3.1.2" data-path="raster-data-categorical-and-continuous-vegetation-data.html"><a href="raster-data-categorical-and-continuous-vegetation-data.html#combine-raster-and-vector-data"><i class="fa fa-check"></i><b>3.1.2</b> Combine raster and vector data</a></li>
+</ul></li>
+<li class="chapter" data-level="3.2" data-path="raster-data-categorical-and-continuous-vegetation-data.html"><a href="raster-data-categorical-and-continuous-vegetation-data.html#continuous-environmental-data"><i class="fa fa-check"></i><b>3.2</b> Continuous environmental data</a>
+<ul>
+<li class="chapter" data-level="3.2.1" data-path="raster-data-categorical-and-continuous-vegetation-data.html"><a href="raster-data-categorical-and-continuous-vegetation-data.html#fetch-landsat-multispectral-data"><i class="fa fa-check"></i><b>3.2.1</b> Fetch Landsat multispectral data</a></li>
+<li class="chapter" data-level="3.2.2" data-path="raster-data-categorical-and-continuous-vegetation-data.html"><a href="raster-data-categorical-and-continuous-vegetation-data.html#calculate-vegetation-index"><i class="fa fa-check"></i><b>3.2.2</b> Calculate vegetation index</a></li>
+<li class="chapter" data-level="3.2.3" data-path="raster-data-categorical-and-continuous-vegetation-data.html"><a href="raster-data-categorical-and-continuous-vegetation-data.html#apply-continuous-data"><i class="fa fa-check"></i><b>3.2.3</b> Apply continuous data</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="identify-describe-iaps.html"><a href="identify-describe-iaps.html"><i class="fa fa-check"></i><b>4</b> Identify, describe IAPs</a></li>
+<li class="chapter" data-level="5" data-path="key-processes-and-issues.html"><a href="key-processes-and-issues.html"><i class="fa fa-check"></i><b>5</b> Key processes and issues</a></li>
+<li class="chapter" data-level="6" data-path="landscape-metrics.html"><a href="landscape-metrics.html"><i class="fa fa-check"></i><b>6</b> Landscape Metrics</a>
+<ul>
+<li class="chapter" data-level="6.1" data-path="landscape-metrics.html"><a href="landscape-metrics.html#getting-started"><i class="fa fa-check"></i><b>6.1</b> Getting started</a></li>
+<li class="chapter" data-level="6.2" data-path="landscape-metrics.html"><a href="landscape-metrics.html#landscape-level-metrics"><i class="fa fa-check"></i><b>6.2</b> Landscape-level metrics</a></li>
+<li class="chapter" data-level="6.3" data-path="landscape-metrics.html"><a href="landscape-metrics.html#class-level-metrics"><i class="fa fa-check"></i><b>6.3</b> Class-level metrics</a>
+<ul>
+<li class="chapter" data-level="6.3.1" data-path="landscape-metrics.html"><a href="landscape-metrics.html#summary-statistics"><i class="fa fa-check"></i><b>6.3.1</b> Summary statistics</a></li>
+<li class="chapter" data-level="6.3.2" data-path="landscape-metrics.html"><a href="landscape-metrics.html#aggregation-index"><i class="fa fa-check"></i><b>6.3.2</b> Aggregation Index</a></li>
+</ul></li>
+<li class="chapter" data-level="6.4" data-path="landscape-metrics.html"><a href="landscape-metrics.html#patch-level-metrics"><i class="fa fa-check"></i><b>6.4</b> Patch-level metrics</a>
+<ul>
+<li class="chapter" data-level="6.4.1" data-path="landscape-metrics.html"><a href="landscape-metrics.html#summarize-patch-number-area"><i class="fa fa-check"></i><b>6.4.1</b> Summarize patch number, area</a></li>
+<li class="chapter" data-level="6.4.2" data-path="landscape-metrics.html"><a href="landscape-metrics.html#evaluating-patch-configuration"><i class="fa fa-check"></i><b>6.4.2</b> Evaluating patch configuration</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="7" data-path="submit-landscape-action-plan.html"><a href="submit-landscape-action-plan.html"><i class="fa fa-check"></i><b>7</b> Submit Landscape Action Plan</a></li>
+<li class="chapter" data-level="8" data-path="landscape-action-plan-presentation.html"><a href="landscape-action-plan-presentation.html"><i class="fa fa-check"></i><b>8</b> Landscape Action Plan presentation</a></li>
+<li class="divider"></li>
+<li><a href="https://github.com/rstudio/bookdown" target="blank">Published with bookdown</a></li>
+
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">SNRM 610 Course Project</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="VecDat" class="section level1 hasAnchor" number="2">
+<h1><span class="header-section-number">Week 2</span> Vector data: Protected lands ownership<a href="VecDat.html#VecDat" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<p>To better understand what types of natural areas are in your landscape, you will retrieve vector data from the US Geological Survey’s Protectd Areas Database of the United States, or <a href="https://www.usgs.gov/programs/gap-analysis-project/science/pad-us-data-overview">PAD-US</a>, ``America’s official national inventory of U.S. terrestrial and marine protected areas that are dedicated to the preservation of biological diversity and to other natural, recreation and cultural uses.’’
+Protected areas include those owned and managed by governments—Federal, state, and local—as well as several owned by non-governmental organizations.
+Lots more information about PAD-US, including links to the definitions of various entries and their criteria, <a href="https://www.usgs.gov/programs/gap-analysis-project/science/protected-areas-resources">is here</a>.</p>
+<div id="fetch-and-process-pad-us-data" class="section level2 hasAnchor" number="2.1">
+<h2><span class="header-section-number">2.1</span> Fetch and process PAD-US data<a href="VecDat.html#fetch-and-process-pad-us-data" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div class="sourceCode" id="cb28"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb28-1"><a href="VecDat.html#cb28-1" tabindex="-1"></a><span class="co"># Load packages required for Week 2 (pacman will ignore if they are already loaded)</span></span>
+<span id="cb28-2"><a href="VecDat.html#cb28-2" tabindex="-1"></a>  pacman<span class="sc">::</span><span class="fu">p_load</span>(tidyverse, sf)</span>
+<span id="cb28-3"><a href="VecDat.html#cb28-3" tabindex="-1"></a><span class="co"># Re-load AOI </span></span>
+<span id="cb28-4"><a href="VecDat.html#cb28-4" tabindex="-1"></a>  aoi_sf <span class="ot">&lt;-</span> <span class="fu">st_read</span>(<span class="st">&#39;./CourseProject.gpkg&#39;</span>, <span class="st">&#39;AOI&#39;</span>)</span></code></pre></div>
+<pre><code>## Reading layer `AOI&#39; from data source 
+##   `C:\Users\devan\GitHubLocal\SNRM610CourseProject\data\CourseProject.gpkg&#39; 
+##   using driver `GPKG&#39;
+## Simple feature collection with 1 feature and 0 fields
+## Geometry type: POLYGON
+## Dimension:     XY
+## Bounding box:  xmin: -7826022 ymin: 5445845 xmax: -7816011 ymax: 5455861
+## Projected CRS: WGS 84 / Pseudo-Mercator</code></pre>
+<pre><code>## Reading layer `padus0&#39; from data source 
+##   `C:\Users\devan\GitHubLocal\SNRM610CourseProject\data\CourseProject.gpkg&#39; 
+##   using driver `GPKG&#39;
+## Simple feature collection with 65 features and 4 fields
+## Geometry type: MULTIPOLYGON
+## Dimension:     XY
+## Bounding box:  xmin: -7826022 ymin: 5445845 xmax: -7816011 ymax: 5455861
+## Projected CRS: WGS 84 / Pseudo-Mercator</code></pre>
+<div class="sourceCode" id="cb31"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb31-1"><a href="VecDat.html#cb31-1" tabindex="-1"></a><span class="co"># PADUS data are returned as a list</span></span>
+<span id="cb31-2"><a href="VecDat.html#cb31-2" tabindex="-1"></a>  padus_list <span class="ot">&lt;-</span> FedData<span class="sc">::</span><span class="fu">get_padus</span>(</span>
+<span id="cb31-3"><a href="VecDat.html#cb31-3" tabindex="-1"></a>                  <span class="at">template =</span> aoi_sf,</span>
+<span id="cb31-4"><a href="VecDat.html#cb31-4" tabindex="-1"></a>                  <span class="at">label =</span> <span class="st">&quot;Unity&quot;</span>,</span>
+<span id="cb31-5"><a href="VecDat.html#cb31-5" tabindex="-1"></a>                  <span class="at">layer =</span> <span class="st">&quot;Manager_Name&quot;</span>)   </span>
+<span id="cb31-6"><a href="VecDat.html#cb31-6" tabindex="-1"></a><span class="co"># Convert list format to sf object</span></span>
+<span id="cb31-7"><a href="VecDat.html#cb31-7" tabindex="-1"></a>  padus_mn <span class="ot">&lt;-</span> padus_list<span class="sc">$</span>Manager_Name </span>
+<span id="cb31-8"><a href="VecDat.html#cb31-8" tabindex="-1"></a><span class="co"># Wrangle PADUS data    </span></span>
+<span id="cb31-9"><a href="VecDat.html#cb31-9" tabindex="-1"></a>  padus_sf <span class="ot">&lt;-</span> </span>
+<span id="cb31-10"><a href="VecDat.html#cb31-10" tabindex="-1"></a>    padus_mn <span class="sc">%&gt;%</span></span>
+<span id="cb31-11"><a href="VecDat.html#cb31-11" tabindex="-1"></a>      <span class="fu">st_transform</span>(<span class="dv">3857</span>) <span class="sc">%&gt;%</span> <span class="co"># Meters-based CRS for math operations</span></span>
+<span id="cb31-12"><a href="VecDat.html#cb31-12" tabindex="-1"></a>      <span class="fu">mutate</span>( <span class="co"># these are the steps to calculate area by feature:</span></span>
+<span id="cb31-13"><a href="VecDat.html#cb31-13" tabindex="-1"></a>              <span class="at">SqM =</span> <span class="fu">st_area</span>(.),        <span class="co"># st_area returns square meters</span></span>
+<span id="cb31-14"><a href="VecDat.html#cb31-14" tabindex="-1"></a>              <span class="at">SqM =</span> <span class="fu">as.numeric</span>(SqM),   <span class="co"># convert area class to numeric</span></span>
+<span id="cb31-15"><a href="VecDat.html#cb31-15" tabindex="-1"></a>              <span class="at">Ha =</span> SqM <span class="sc">*</span> <span class="fl">0.0001</span>,       <span class="co"># convert sq m to hectares</span></span>
+<span id="cb31-16"><a href="VecDat.html#cb31-16" tabindex="-1"></a>              <span class="at">Ha =</span> <span class="fu">round</span>(Ha, <span class="dv">1</span>) <span class="co"># rounding looks better in tables</span></span>
+<span id="cb31-17"><a href="VecDat.html#cb31-17" tabindex="-1"></a>             ) <span class="sc">%&gt;%</span></span>
+<span id="cb31-18"><a href="VecDat.html#cb31-18" tabindex="-1"></a>      <span class="fu">select</span>(Own_Type, Loc_Own, Unit_Nm, Ha) <span class="sc">%&gt;%</span> <span class="co"># 4 relevant columns</span></span>
+<span id="cb31-19"><a href="VecDat.html#cb31-19" tabindex="-1"></a>      <span class="fu">rename</span>(<span class="at">OwnerType =</span> Own_Type, <span class="co"># Class of owner (NGO, GOV, etc.)</span></span>
+<span id="cb31-20"><a href="VecDat.html#cb31-20" tabindex="-1"></a>             <span class="at">Owner =</span> Loc_Own,      <span class="co"># Owner identity</span></span>
+<span id="cb31-21"><a href="VecDat.html#cb31-21" tabindex="-1"></a>             <span class="at">Name =</span> Unit_Nm)       <span class="co"># Name of the tract</span></span></code></pre></div>
+<div class="sourceCode" id="cb32"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb32-1"><a href="VecDat.html#cb32-1" tabindex="-1"></a>padus_sf <span class="sc">%&gt;%</span></span>
+<span id="cb32-2"><a href="VecDat.html#cb32-2" tabindex="-1"></a>  <span class="fu">tibble</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb32-3"><a href="VecDat.html#cb32-3" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>geom) <span class="sc">%&gt;%</span></span>
+<span id="cb32-4"><a href="VecDat.html#cb32-4" tabindex="-1"></a>  <span class="fu">slice</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb32-5"><a href="VecDat.html#cb32-5" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">caption=</span><span class="st">&quot;First 10 rows of the PADUS data for landscape around Unity.&quot;</span>, <span class="at">booktabs =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
+<table>
+<caption><span id="tab:unnamed-chunk-2">Table 2.1: </span>First 10 rows of the PADUS data for landscape around Unity.</caption>
+<colgroup>
+<col width="10%" />
+<col width="32%" />
+<col width="50%" />
+<col width="6%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">OwnerType</th>
+<th align="left">Owner</th>
+<th align="left">Name</th>
+<th align="right">Ha</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">NGO</td>
+<td align="left">Royal River Conservation Trust</td>
+<td align="left">Bradley - Pineland Corridor</td>
+<td align="right">84.6</td>
+</tr>
+<tr class="even">
+<td align="left">DIST</td>
+<td align="left">Maine Minor Civil Division</td>
+<td align="left">Miscellaneous Municipal Lands</td>
+<td align="right">46.7</td>
+</tr>
+<tr class="odd">
+<td align="left">DIST</td>
+<td align="left">Maine Minor Civil Division</td>
+<td align="left">Pownal Municipal Woodlot</td>
+<td align="right">69.7</td>
+</tr>
+<tr class="even">
+<td align="left">DIST</td>
+<td align="left">Maine Minor Civil Division</td>
+<td align="left">Pownal Municipal Woodlot-Allen Road</td>
+<td align="right">72.9</td>
+</tr>
+<tr class="odd">
+<td align="left">NGO</td>
+<td align="left">Royal River Conservation Trust</td>
+<td align="left">Bradbury-Pineland Corridor</td>
+<td align="right">42.9</td>
+</tr>
+<tr class="even">
+<td align="left">NGO</td>
+<td align="left">Royal River Conservation Trust</td>
+<td align="left">Fern Hollow Preserve-Fern Hollow Preserve: Cluff</td>
+<td align="right">9.2</td>
+</tr>
+<tr class="odd">
+<td align="left">NGO</td>
+<td align="left">Royal River Conservation Trust</td>
+<td align="left">Pisgah Hill Preserve-Pisgah Hill Preserve - Snow</td>
+<td align="right">1.5</td>
+</tr>
+<tr class="even">
+<td align="left">STAT</td>
+<td align="left">Maine Bureau of Parks and Lands</td>
+<td align="left">Pineland</td>
+<td align="right">78.2</td>
+</tr>
+<tr class="odd">
+<td align="left">STAT</td>
+<td align="left">Maine Bureau of Parks and Lands</td>
+<td align="left">Pineland</td>
+<td align="right">300.2</td>
+</tr>
+<tr class="even">
+<td align="left">DIST</td>
+<td align="left">Maine Minor Civil Division</td>
+<td align="left">Christopher Road Subdivision Open Space</td>
+<td align="right">7.6</td>
+</tr>
+</tbody>
+</table>
+<p>To save the PAD-US data for your landscape, write it as a layer to <code>CourseProject.gpkg</code>:</p>
+<div class="sourceCode" id="cb33"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb33-1"><a href="VecDat.html#cb33-1" tabindex="-1"></a>  <span class="fu">st_write</span>(padus_sf, <span class="st">&#39;./CourseProject.gpkg&#39;</span>, <span class="st">&#39;padus&#39;</span>)</span></code></pre></div>
+<p>Basic look at the tracts from PAD-US that fall into the AOI:</p>
+<div class="sourceCode" id="cb34"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb34-1"><a href="VecDat.html#cb34-1" tabindex="-1"></a><span class="fu">ggplot</span>() <span class="sc">+</span> <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="cb34-2"><a href="VecDat.html#cb34-2" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="at">data =</span> aoi_sf) <span class="sc">+</span></span>
+<span id="cb34-3"><a href="VecDat.html#cb34-3" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="at">data =</span> padus_sf, </span>
+<span id="cb34-4"><a href="VecDat.html#cb34-4" tabindex="-1"></a>          <span class="at">fill =</span> <span class="st">&#39;lightgreen&#39;</span>) </span></code></pre></div>
+<p><img src="02-VectorData_files/figure-html/unnamed-chunk-4-1.png" alt="" width="672" /></p>
+<p>You can also plot the tracts over the map you made in Week 1.
+Seeing linear features like roads and waterways helps explain why a number of different tracts have the same name:</p>
+<div class="sourceCode" id="cb35"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb35-1"><a href="VecDat.html#cb35-1" tabindex="-1"></a><span class="fu">plot</span>(osm)</span>
+<span id="cb35-2"><a href="VecDat.html#cb35-2" tabindex="-1"></a><span class="fu">plot</span>(padus_sf, <span class="at">add =</span> <span class="cn">TRUE</span>, <span class="at">col =</span> <span class="st">&#39;lightgreen&#39;</span>)</span>
+<span id="cb35-3"><a href="VecDat.html#cb35-3" tabindex="-1"></a><span class="fu">plot</span>(aoi_sf, <span class="at">add =</span> <span class="cn">TRUE</span>, <span class="at">lwd =</span> <span class="dv">2</span>)</span></code></pre></div>
+<div class="figure"><span style="display:block;" id="fig:UnityPADUS"></span>
+<img src="figures/UnityPADUS.png" alt="PAD-US tracts in the landscape around Unity Environmental University. " width="75%" />
+<p class="caption">
+Figure 2.1: PAD-US tracts in the landscape around Unity Environmental University.
+</p>
+</div>
+</div>
+<div id="summarize-land-tenure" class="section level2 hasAnchor" number="2.2">
+<h2><span class="header-section-number">2.2</span> Summarize land tenure<a href="VecDat.html#summarize-land-tenure" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="view-and-clean-data" class="section level3 hasAnchor" number="2.2.1">
+<h3><span class="header-section-number">2.2.1</span> View and clean data<a href="VecDat.html#view-and-clean-data" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Take a look at who owns land in your landscape:</p>
+<div class="sourceCode" id="cb36"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb36-1"><a href="VecDat.html#cb36-1" tabindex="-1"></a>padus_sf <span class="sc">%&gt;%</span></span>
+<span id="cb36-2"><a href="VecDat.html#cb36-2" tabindex="-1"></a>  <span class="fu">tibble</span>() <span class="sc">%&gt;%</span>  <span class="co"># convert from geospatial object to data object</span></span>
+<span id="cb36-3"><a href="VecDat.html#cb36-3" tabindex="-1"></a>  <span class="fu">select</span>(OwnerType, Owner) <span class="sc">%&gt;%</span> <span class="co"># focus on these columns</span></span>
+<span id="cb36-4"><a href="VecDat.html#cb36-4" tabindex="-1"></a>  <span class="fu">lapply</span>(unique) <span class="co"># lapply: applies function across all columns</span></span></code></pre></div>
+<pre><code>## $OwnerType
+## [1] &quot;NGO&quot;  &quot;DIST&quot; &quot;STAT&quot; &quot;PVT&quot;  &quot;UNK&quot; 
+## 
+## $Owner
+## [1] &quot;Royal River Conservation Trust&quot;  &quot;Maine Minor Civil Division&quot;     
+## [3] &quot;Maine Bureau of Parks and Lands&quot; &quot;University of Maine System&quot;     
+## [5] &quot;PVT&quot;                             &quot;UNK&quot;                            
+## [7] &quot;Private&quot;</code></pre>
+<p>One can consult the <a href="https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/PADUS_Standard_Tables_1.xlsx">PAD-US Data Dictionary</a> to interpret the ownership codes.
+Around Unity, the protected areas in PAD-US are owned by non-governmental organizations (NGO), local government entities (DIST), state government (STAT), and private (PVT) and unknown (UNK) owners.
+For DIST, the data dictionary says ``Regional Agency Special Districts (DIST)’ include limited purpose governmental units that exist separately from local governments such as county or municipal (e.g. some Regional Parks, Greenbelts, Water Management Areas).’’</p>
+<p>One can also see that there are four main owners.
+While one can probably guess from this list which owners fall under each ownership type, one can find out for sure:</p>
+<div class="sourceCode" id="cb38"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb38-1"><a href="VecDat.html#cb38-1" tabindex="-1"></a>padus_sf <span class="sc">%&gt;%</span></span>
+<span id="cb38-2"><a href="VecDat.html#cb38-2" tabindex="-1"></a>  <span class="fu">tibble</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb38-3"><a href="VecDat.html#cb38-3" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>Ha, <span class="sc">-</span>geom, <span class="sc">-</span>Name) <span class="sc">%&gt;%</span></span>
+<span id="cb38-4"><a href="VecDat.html#cb38-4" tabindex="-1"></a>  <span class="fu">group_by</span>(OwnerType) <span class="sc">%&gt;%</span></span>
+<span id="cb38-5"><a href="VecDat.html#cb38-5" tabindex="-1"></a>  <span class="fu">unique</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb38-6"><a href="VecDat.html#cb38-6" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">caption=</span><span class="st">&quot;Landowners around Unity Environmental University identified in the PAD-US dataset by ownership type.&quot;</span>, <span class="at">booktabs =</span> <span class="cn">TRUE</span>) </span></code></pre></div>
+<table>
+<caption><span id="tab:unnamed-chunk-7">Table 2.2: </span>Landowners around Unity Environmental University identified in the PAD-US dataset by ownership type.</caption>
+<thead>
+<tr class="header">
+<th align="left">OwnerType</th>
+<th align="left">Owner</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">NGO</td>
+<td align="left">Royal River Conservation Trust</td>
+</tr>
+<tr class="even">
+<td align="left">DIST</td>
+<td align="left">Maine Minor Civil Division</td>
+</tr>
+<tr class="odd">
+<td align="left">STAT</td>
+<td align="left">Maine Bureau of Parks and Lands</td>
+</tr>
+<tr class="even">
+<td align="left">STAT</td>
+<td align="left">University of Maine System</td>
+</tr>
+<tr class="odd">
+<td align="left">PVT</td>
+<td align="left">PVT</td>
+</tr>
+<tr class="even">
+<td align="left">UNK</td>
+<td align="left">UNK</td>
+</tr>
+<tr class="odd">
+<td align="left">PVT</td>
+<td align="left">Private</td>
+</tr>
+</tbody>
+</table>
+<p>The NGO is the Royal River Conservation Trust, and there are two state entities that own land around Unity: the Maine Bureau of Parks and Lands, and the University of Maine System.</p>
+<p>The local government entity, Maine Minor Civil Division, sounds vague.
+It turns out <em>minor civil divisions</em> are designations from the <a href="https://www.census.gov/programs-surveys/popest/guidance-geographies/terms-and-definitions.html">US Census Bureau</a>.
+Let’s query the data and see what this refers to, specifically, in the landscape around Unity:</p>
+<div class="sourceCode" id="cb39"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb39-1"><a href="VecDat.html#cb39-1" tabindex="-1"></a>padus_sf <span class="sc">%&gt;%</span></span>
+<span id="cb39-2"><a href="VecDat.html#cb39-2" tabindex="-1"></a>  <span class="fu">tibble</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb39-3"><a href="VecDat.html#cb39-3" tabindex="-1"></a>  <span class="fu">filter</span>(OwnerType <span class="sc">==</span> <span class="st">&#39;DIST&#39;</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb39-4"><a href="VecDat.html#cb39-4" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>geom, <span class="sc">-</span>OwnerType)  <span class="sc">%&gt;%</span></span>
+<span id="cb39-5"><a href="VecDat.html#cb39-5" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(Ha)) <span class="sc">%&gt;%</span></span>
+<span id="cb39-6"><a href="VecDat.html#cb39-6" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">caption=</span><span class="st">&quot;Local government-owned tracts ranked by area.&quot;</span>, <span class="at">booktabs =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
+<table style="width:100%;">
+<caption><span id="tab:LocalTracts">Table 2.3: </span>Local government-owned tracts ranked by area.</caption>
+<colgroup>
+<col width="36%" />
+<col width="54%" />
+<col width="8%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Owner</th>
+<th align="left">Name</th>
+<th align="right">Ha</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Maine Minor Civil Division</td>
+<td align="left">Pownal Municipal Woodlot</td>
+<td align="right">142.6</td>
+</tr>
+<tr class="even">
+<td align="left">Maine Minor Civil Division</td>
+<td align="left">Pownal Municipal Woodlot-Allen Road</td>
+<td align="right">72.9</td>
+</tr>
+<tr class="odd">
+<td align="left">Maine Minor Civil Division</td>
+<td align="left">Pownal Municipal Woodlot</td>
+<td align="right">69.7</td>
+</tr>
+<tr class="even">
+<td align="left">Maine Minor Civil Division</td>
+<td align="left">Miscellaneous Municipal Lands</td>
+<td align="right">46.7</td>
+</tr>
+<tr class="odd">
+<td align="left">Maine Minor Civil Division</td>
+<td align="left">Unknown</td>
+<td align="right">46.7</td>
+</tr>
+<tr class="even">
+<td align="left">Maine Minor Civil Division</td>
+<td align="left">Town Gravel Pit</td>
+<td align="right">25.0</td>
+</tr>
+<tr class="odd">
+<td align="left">Maine Minor Civil Division</td>
+<td align="left">Christopher Road Subdivision Open Space</td>
+<td align="right">7.6</td>
+</tr>
+</tbody>
+</table>
+<p>There are seven tracts in the landscape.
+Three of them are owned by the town of Pownal and appear similarly named, although not named identically.
+Let’s see how these tracts are related spatially:</p>
+<div class="sourceCode" id="cb40"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb40-1"><a href="VecDat.html#cb40-1" tabindex="-1"></a>padus_sf <span class="sc">%&gt;%</span></span>
+<span id="cb40-2"><a href="VecDat.html#cb40-2" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="fu">str_detect</span>(Name, <span class="st">&#39;Pownal&#39;</span>)) <span class="sc">%&gt;%</span> <span class="co"># filter any name with Pownal</span></span>
+<span id="cb40-3"><a href="VecDat.html#cb40-3" tabindex="-1"></a>  <span class="fu">ggplot</span>() <span class="sc">+</span> <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="cb40-4"><a href="VecDat.html#cb40-4" tabindex="-1"></a>   <span class="fu">geom_sf</span>(<span class="at">fill =</span> <span class="st">&#39;lightgreen&#39;</span>) <span class="sc">+</span></span>
+<span id="cb40-5"><a href="VecDat.html#cb40-5" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="at">data =</span> aoi_sf, <span class="at">fill =</span> <span class="cn">NA</span>) </span></code></pre></div>
+<p><img src="02-VectorData_files/figure-html/unnamed-chunk-8-1.png" alt="" width="672" /></p>
+<p>The map shows two tracts on the east side of the landscape.
+But the dataset lists three tracts.
+Force a plot by the names given in the data:</p>
+<div class="sourceCode" id="cb41"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb41-1"><a href="VecDat.html#cb41-1" tabindex="-1"></a>padus_sf <span class="sc">%&gt;%</span></span>
+<span id="cb41-2"><a href="VecDat.html#cb41-2" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="fu">str_detect</span>(Name, <span class="st">&#39;Pownal&#39;</span>)) <span class="sc">%&gt;%</span> <span class="co"># filter any name with Pownal</span></span>
+<span id="cb41-3"><a href="VecDat.html#cb41-3" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Name =</span> <span class="fu">str_remove</span>(Name, <span class="st">&#39;Pownal Municipal&#39;</span>)) <span class="sc">%&gt;%</span> <span class="co"># shorten label for clarity</span></span>
+<span id="cb41-4"><a href="VecDat.html#cb41-4" tabindex="-1"></a>  <span class="fu">ggplot</span>() <span class="sc">+</span> <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="cb41-5"><a href="VecDat.html#cb41-5" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="at">fill =</span> <span class="st">&#39;lightgreen&#39;</span>) <span class="sc">+</span></span>
+<span id="cb41-6"><a href="VecDat.html#cb41-6" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>Name) <span class="co"># split map by tract names</span></span></code></pre></div>
+<p><img src="02-VectorData_files/figure-html/unnamed-chunk-9-1.png" alt="" width="672" /></p>
+<p>The “Allen Road” designation appears to be redundant—the “Pownal Municipal Woodlot” consists of two tracts, not three.
+So as to not overestimate the area in the landscape owned by municipalities, it is best to filter the redundant tract out.
+(There are several GIS tools to combine or join features that have overlapping geometries, but reviewing them all here is beyond the scope of this exercise.)</p>
+<div class="sourceCode" id="cb42"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb42-1"><a href="VecDat.html#cb42-1" tabindex="-1"></a>padus_sf <span class="ot">&lt;-</span> <span class="fu">filter</span>(padus_sf, <span class="sc">!</span><span class="fu">str_detect</span>(Name, <span class="st">&#39;Allen Road&#39;</span>))</span>
+<span id="cb42-2"><a href="VecDat.html#cb42-2" tabindex="-1"></a><span class="co"># Confirm the removal of the Allen Road feature</span></span>
+<span id="cb42-3"><a href="VecDat.html#cb42-3" tabindex="-1"></a>  padus_sf <span class="sc">%&gt;%</span></span>
+<span id="cb42-4"><a href="VecDat.html#cb42-4" tabindex="-1"></a>    <span class="fu">tibble</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb42-5"><a href="VecDat.html#cb42-5" tabindex="-1"></a>    <span class="fu">select</span>(Name, Ha) <span class="sc">%&gt;%</span></span>
+<span id="cb42-6"><a href="VecDat.html#cb42-6" tabindex="-1"></a>    <span class="fu">filter</span>(<span class="fu">str_detect</span>(Name, <span class="st">&#39;Pownal&#39;</span>))</span></code></pre></div>
+<pre><code>## # A tibble: 2 × 2
+##   Name                        Ha
+##   &lt;chr&gt;                    &lt;dbl&gt;
+## 1 Pownal Municipal Woodlot  69.7
+## 2 Pownal Municipal Woodlot 143.</code></pre>
+<p>The dataset now has entries for just the two spatially-discrete tracts attributed to “Pownal Municipal Woodlot”.</p>
+<p>Recall from above many individual tracts are listed in the data.
+The above steps ought to be repeated for each to ensure there are no other redundant entries.</p>
+<p>Something is particularly suspicious about several tracts owned by the NGO, the Royal River Conservation Trust (Fig. <a href="VecDat.html#fig:RRCT">2.2</a>):</p>
+<div class="sourceCode" id="cb44"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb44-1"><a href="VecDat.html#cb44-1" tabindex="-1"></a>padus_sf <span class="sc">%&gt;%</span></span>
+<span id="cb44-2"><a href="VecDat.html#cb44-2" tabindex="-1"></a>  <span class="fu">select</span>(<span class="sc">-</span>OwnerType) <span class="sc">%&gt;%</span></span>
+<span id="cb44-3"><a href="VecDat.html#cb44-3" tabindex="-1"></a>  <span class="fu">filter</span>(Name <span class="sc">==</span> <span class="st">&#39;Bradley - Pineland Corridor&#39;</span> <span class="sc">|</span></span>
+<span id="cb44-4"><a href="VecDat.html#cb44-4" tabindex="-1"></a>         <span class="fu">str_detect</span>(Name, <span class="st">&#39;Pisgah Hill&#39;</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb44-5"><a href="VecDat.html#cb44-5" tabindex="-1"></a>  <span class="fu">ggplot</span>() <span class="sc">+</span> <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="cb44-6"><a href="VecDat.html#cb44-6" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="at">fill =</span> <span class="st">&#39;lightgreen&#39;</span>) <span class="sc">+</span></span>
+<span id="cb44-7"><a href="VecDat.html#cb44-7" tabindex="-1"></a>  <span class="fu">geom_sf_text</span>(<span class="fu">aes</span>(<span class="at">label =</span> Ha)) <span class="sc">+</span> </span>
+<span id="cb44-8"><a href="VecDat.html#cb44-8" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>Name)</span></code></pre></div>
+<div class="figure"><span style="display:block;" id="fig:RRCT"></span>
+<img src="02-VectorData_files/figure-html/RRCT-1.png" alt="Potentially redundant tracts in the PAD-US database." width="672" />
+<p class="caption">
+Figure 2.2: Potentially redundant tracts in the PAD-US database.
+</p>
+</div>
+<p>The large tract called Bradley - Pineland Corridor is repeated under Pisgah Hill Preserve (Fig. <a href="VecDat.html#fig:RRCT">2.2</a>).
+Why is this problematic?
+It articifically inflates the amount of land that appears to be owned by the Royal River Conservation Trust (Table <a href="VecDat.html#tab:ExtraTract">2.4</a>).</p>
+<table>
+<caption><span id="tab:ExtraTract">Table 2.4: </span>Effect of removing a redundant tract on the calculation of total area owned by the Royal River Conservation Trust.</caption>
+<thead>
+<tr class="header">
+<th align="right">Tracts</th>
+<th align="right">Total area (ha)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="right">8</td>
+<td align="right">236.2</td>
+</tr>
+<tr class="even">
+<td align="right">7</td>
+<td align="right">151.6</td>
+</tr>
+</tbody>
+</table>
+<p>So let’s remove that repeated feature, as we did above:</p>
+<div class="sourceCode" id="cb45"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb45-1"><a href="VecDat.html#cb45-1" tabindex="-1"></a>  padus_sf <span class="ot">&lt;-</span> <span class="fu">filter</span>(padus_sf, Name <span class="sc">!=</span> <span class="st">&#39;Bradley - Pineland Corridor&#39;</span>)</span></code></pre></div>
+<p>Meanwhile, tracts with “Pisgah Hill” in the name also seem to be kind of a mess (Table <a href="VecDat.html#tab:PGH">2.5</a>):</p>
+<div class="sourceCode" id="cb46"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb46-1"><a href="VecDat.html#cb46-1" tabindex="-1"></a>padus_sf <span class="sc">%&gt;%</span></span>
+<span id="cb46-2"><a href="VecDat.html#cb46-2" tabindex="-1"></a>  <span class="fu">tibble</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb46-3"><a href="VecDat.html#cb46-3" tabindex="-1"></a>    <span class="fu">select</span>(Owner, Name, Ha) <span class="sc">%&gt;%</span></span>
+<span id="cb46-4"><a href="VecDat.html#cb46-4" tabindex="-1"></a>    <span class="fu">filter</span>(<span class="fu">str_detect</span>(Name, <span class="st">&#39;Pisgah Hill&#39;</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb46-5"><a href="VecDat.html#cb46-5" tabindex="-1"></a>   knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">caption =</span> <span class="st">&quot;Different ownership information related to Pisgah Hill.&quot;</span>, <span class="at">booktabs =</span> <span class="cn">TRUE</span>, <span class="at">longtable =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
+<table>
+<caption><span id="tab:PGH">Table 2.5: </span>Different ownership information related to Pisgah Hill.</caption>
+<colgroup>
+<col width="36%" />
+<col width="58%" />
+<col width="5%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Owner</th>
+<th align="left">Name</th>
+<th align="right">Ha</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Royal River Conservation Trust</td>
+<td align="left">Pisgah Hill Preserve-Pisgah Hill Preserve - Snow</td>
+<td align="right">1.5</td>
+</tr>
+<tr class="even">
+<td align="left">Royal River Conservation Trust</td>
+<td align="left">Pisgah Hill Preserve</td>
+<td align="right">35.8</td>
+</tr>
+<tr class="odd">
+<td align="left">Royal River Conservation Trust</td>
+<td align="left">Pisgah Hill Preserve</td>
+<td align="right">83.8</td>
+</tr>
+<tr class="even">
+<td align="left">Royal River Conservation Trust</td>
+<td align="left">Pisgah Hill Preserve</td>
+<td align="right">8.5</td>
+</tr>
+<tr class="odd">
+<td align="left">Royal River Conservation Trust</td>
+<td align="left">Pisgah Hill Preserve</td>
+<td align="right">14.0</td>
+</tr>
+<tr class="even">
+<td align="left">PVT</td>
+<td align="left">Pisgah Hill Project</td>
+<td align="right">8.0</td>
+</tr>
+<tr class="odd">
+<td align="left">Private</td>
+<td align="left">Pisgah Hill Preserve-Pisgah Hill Preserve - Chhem</td>
+<td align="right">0.0</td>
+</tr>
+</tbody>
+</table>
+<p>For those identified as being owned by the Royal River Conservation Trust, a reasonable explanation is that the Trust acquired land for the Pisgah Hill Preserve at different times and/or from different owners.
+While this is not required for our purposes here, let’s take a quick look at how to simplify features with a step called a <em>dissolve</em>:</p>
+<div class="sourceCode" id="cb47"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb47-1"><a href="VecDat.html#cb47-1" tabindex="-1"></a><span class="co"># group_by + summarize performs the dissolve</span></span>
+<span id="cb47-2"><a href="VecDat.html#cb47-2" tabindex="-1"></a>  padus_sf <span class="sc">%&gt;%</span></span>
+<span id="cb47-3"><a href="VecDat.html#cb47-3" tabindex="-1"></a>    <span class="fu">filter</span>(Owner <span class="sc">==</span> <span class="st">&#39;Royal River Conservation Trust&#39;</span>,</span>
+<span id="cb47-4"><a href="VecDat.html#cb47-4" tabindex="-1"></a>          <span class="fu">str_detect</span>(Name, <span class="st">&#39;Pisgah Hill Preserve&#39;</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb47-5"><a href="VecDat.html#cb47-5" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">Name =</span> <span class="fu">str_extract</span>(Name, <span class="st">&quot;Pisgah Hill Preserve&quot;</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb47-6"><a href="VecDat.html#cb47-6" tabindex="-1"></a>    <span class="fu">group_by</span>(Name) <span class="sc">%&gt;%</span></span>
+<span id="cb47-7"><a href="VecDat.html#cb47-7" tabindex="-1"></a>    <span class="fu">summarize</span>(<span class="at">Ha =</span> <span class="fu">sum</span>(Ha))</span></code></pre></div>
+<pre><code>## Simple feature collection with 1 feature and 2 fields
+## Geometry type: MULTIPOLYGON
+## Dimension:     XY
+## Bounding box:  xmin: -7819321 ymin: 5452014 xmax: -7817213 ymax: 5454921
+## Projected CRS: WGS 84 / Pseudo-Mercator
+## # A tibble: 1 × 3
+##   Name                    Ha                                                geom
+##   &lt;chr&gt;                &lt;dbl&gt;                                  &lt;MULTIPOLYGON [m]&gt;
+## 1 Pisgah Hill Preserve  144. (((-7818563 5452319, -7818683 5452140, -7818850 54…</code></pre>
+<p>Now there is a single entry for all tracts in the 143.6-ha Pisgah Hill Preserve (Fig. <a href="VecDat.html#fig:dissolvedPGH">2.3</a>):</p>
+<div class="sourceCode" id="cb49"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb49-1"><a href="VecDat.html#cb49-1" tabindex="-1"></a>padus_sf <span class="sc">%&gt;%</span></span>
+<span id="cb49-2"><a href="VecDat.html#cb49-2" tabindex="-1"></a>      <span class="fu">filter</span>(Owner <span class="sc">==</span> <span class="st">&#39;Royal River Conservation Trust&#39;</span>,</span>
+<span id="cb49-3"><a href="VecDat.html#cb49-3" tabindex="-1"></a>          <span class="fu">str_detect</span>(Name, <span class="st">&#39;Pisgah Hill Preserve&#39;</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb49-4"><a href="VecDat.html#cb49-4" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Name =</span> <span class="fu">str_extract</span>(Name, <span class="st">&quot;Pisgah Hill Preserve&quot;</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb49-5"><a href="VecDat.html#cb49-5" tabindex="-1"></a>  <span class="fu">group_by</span>(Name) <span class="sc">%&gt;%</span></span>
+<span id="cb49-6"><a href="VecDat.html#cb49-6" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">Ha =</span> <span class="fu">sum</span>(Ha)) <span class="sc">%&gt;%</span>  </span>
+<span id="cb49-7"><a href="VecDat.html#cb49-7" tabindex="-1"></a>  <span class="fu">ggplot</span>() <span class="sc">+</span> <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="cb49-8"><a href="VecDat.html#cb49-8" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="at">fill =</span> <span class="st">&#39;lightgreen&#39;</span>) <span class="sc">+</span></span>
+<span id="cb49-9"><a href="VecDat.html#cb49-9" tabindex="-1"></a>  <span class="fu">geom_sf_text</span>(<span class="fu">aes</span>(<span class="at">label =</span> Ha)) <span class="sc">+</span> </span>
+<span id="cb49-10"><a href="VecDat.html#cb49-10" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>Name)</span></code></pre></div>
+<div class="figure"><span style="display:block;" id="fig:dissolvedPGH"></span>
+<img src="02-VectorData_files/figure-html/dissolvedPGH-1.png" alt="The Pisgah Hill Preserve as a single multipolygon feature following data clean-up and dissolve." width="672" />
+<p class="caption">
+Figure 2.3: The Pisgah Hill Preserve as a single multipolygon feature following data clean-up and dissolve.
+</p>
+</div>
+<p>Finally, there are two features associated with Pisgah Hill but are identified as being privately-owned.
+While it might be tempting to assume the 8-ha ``Pisgah Hill Project’’ is actually part of the Pisgah Hill Preserve and has just been entered incorrectly into the PAD-US, without more local information, we cannot make this assumption and should leave the tract as it is.
+(We’ll ignore the very tiny, 0 ha feature.)</p>
+<p>The nature and number of necessary data cleaning steps will vary by landscape.
+It is your responsibility to make an honest effort to identify and resolve suspicious elements in your data, but as we just saw, some inconsistencies must be left alone.</p>
+</div>
+<div id="summarize-land-ownership" class="section level3 hasAnchor" number="2.2.2">
+<h3><span class="header-section-number">2.2.2</span> Summarize land ownership<a href="VecDat.html#summarize-land-ownership" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Once the local PAD-US data have been cleaned up as well as possible, one can generate summary tables on land ownership.
+While the specific summaries to be generated depend on one’s interest, here are a few basic ones that can be generated for any PAD-US data.</p>
+<div class="sourceCode" id="cb50"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb50-1"><a href="VecDat.html#cb50-1" tabindex="-1"></a><span class="co"># Update ownership types for clarity in the report</span></span>
+<span id="cb50-2"><a href="VecDat.html#cb50-2" tabindex="-1"></a>  padus_sf <span class="ot">&lt;-</span> <span class="fu">mutate</span>(padus_sf, </span>
+<span id="cb50-3"><a href="VecDat.html#cb50-3" tabindex="-1"></a>                       <span class="at">OwnerType =</span> <span class="fu">case_when</span>(</span>
+<span id="cb50-4"><a href="VecDat.html#cb50-4" tabindex="-1"></a>    OwnerType <span class="sc">==</span> <span class="st">&#39;DIST&#39;</span> <span class="sc">~</span> <span class="st">&#39;Local government&#39;</span>, </span>
+<span id="cb50-5"><a href="VecDat.html#cb50-5" tabindex="-1"></a>    OwnerType <span class="sc">==</span> <span class="st">&#39;STAT&#39;</span> <span class="sc">~</span> <span class="st">&#39;State government&#39;</span>, </span>
+<span id="cb50-6"><a href="VecDat.html#cb50-6" tabindex="-1"></a>    OwnerType <span class="sc">==</span> <span class="st">&#39;PVT&#39;</span> <span class="sc">~</span> <span class="st">&#39;Private ownership&#39;</span>, </span>
+<span id="cb50-7"><a href="VecDat.html#cb50-7" tabindex="-1"></a>    OwnerType <span class="sc">==</span> <span class="st">&#39;UNK&#39;</span> <span class="sc">~</span> <span class="st">&#39;Unreported in PAD-US&#39;</span>, </span>
+<span id="cb50-8"><a href="VecDat.html#cb50-8" tabindex="-1"></a>    OwnerType <span class="sc">==</span> <span class="st">&#39;NGO&#39;</span> <span class="sc">~</span> <span class="st">&#39;Non-governmental organizations&#39;</span> )) </span>
+<span id="cb50-9"><a href="VecDat.html#cb50-9" tabindex="-1"></a><span class="co"># Total area of the whole landscape to calculate proportions</span></span>
+<span id="cb50-10"><a href="VecDat.html#cb50-10" tabindex="-1"></a>  aoi_ha <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(<span class="fu">st_area</span>(aoi_sf) <span class="sc">*</span> <span class="fl">0.0001</span>)</span>
+<span id="cb50-11"><a href="VecDat.html#cb50-11" tabindex="-1"></a><span class="co"># Summarize as total area by ownership type</span></span>
+<span id="cb50-12"><a href="VecDat.html#cb50-12" tabindex="-1"></a>  padus_sf <span class="sc">%&gt;%</span></span>
+<span id="cb50-13"><a href="VecDat.html#cb50-13" tabindex="-1"></a>    <span class="fu">tibble</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb50-14"><a href="VecDat.html#cb50-14" tabindex="-1"></a>    <span class="fu">group_by</span>(OwnerType) <span class="sc">%&gt;%</span></span>
+<span id="cb50-15"><a href="VecDat.html#cb50-15" tabindex="-1"></a>    <span class="fu">summarize</span>(<span class="st">`</span><span class="at">Total area (Ha)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">sum</span>(Ha)) <span class="sc">%&gt;%</span></span>
+<span id="cb50-16"><a href="VecDat.html#cb50-16" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="st">`</span><span class="at">% of landscape</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">round</span>((<span class="st">`</span><span class="at">Total area (Ha)</span><span class="st">`</span> <span class="sc">/</span> aoi_ha)<span class="sc">*</span><span class="dv">100</span>, <span class="dv">0</span>) ) <span class="sc">%&gt;%</span></span>
+<span id="cb50-17"><a href="VecDat.html#cb50-17" tabindex="-1"></a>    <span class="fu">arrange</span>(<span class="fu">desc</span>(<span class="st">`</span><span class="at">Total area (Ha)</span><span class="st">`</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb50-18"><a href="VecDat.html#cb50-18" tabindex="-1"></a>    knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">caption=</span><span class="st">&quot;Total land area owned by four classes of ownership around Unity Environmental University. Source: PAD-US&quot;</span>, <span class="at">booktabs =</span> <span class="cn">TRUE</span>, <span class="at">longtable=</span><span class="cn">TRUE</span>)</span></code></pre></div>
+<table>
+<caption><span id="tab:type">Table 2.6: </span>Total land area owned by four classes of ownership around Unity Environmental University. Source: PAD-US</caption>
+<thead>
+<tr class="header">
+<th align="left">OwnerType</th>
+<th align="right">Total area (Ha)</th>
+<th align="right">% of landscape</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">State government</td>
+<td align="right">906.0</td>
+<td align="right">9</td>
+</tr>
+<tr class="even">
+<td align="left">Private ownership</td>
+<td align="right">897.7</td>
+<td align="right">9</td>
+</tr>
+<tr class="odd">
+<td align="left">Local government</td>
+<td align="right">338.3</td>
+<td align="right">3</td>
+</tr>
+<tr class="even">
+<td align="left">Non-governmental organizations</td>
+<td align="right">217.2</td>
+<td align="right">2</td>
+</tr>
+<tr class="odd">
+<td align="left">Unreported in PAD-US</td>
+<td align="right">87.5</td>
+<td align="right">1</td>
+</tr>
+</tbody>
+</table>
+<p>From this one can see that the state government of Maine is the largest landowner of protected areas in this landscape, with 9% of the landscape.
+A similar proportion of the landscape are protected areas identified as private ownership.</p>
+<div class="sourceCode" id="cb51"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb51-1"><a href="VecDat.html#cb51-1" tabindex="-1"></a><span class="co"># Summarize as total area by specific owner</span></span>
+<span id="cb51-2"><a href="VecDat.html#cb51-2" tabindex="-1"></a>  padus_sf <span class="sc">%&gt;%</span></span>
+<span id="cb51-3"><a href="VecDat.html#cb51-3" tabindex="-1"></a>    <span class="fu">tibble</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb51-4"><a href="VecDat.html#cb51-4" tabindex="-1"></a>    <span class="fu">group_by</span>(Owner, OwnerType) <span class="sc">%&gt;%</span></span>
+<span id="cb51-5"><a href="VecDat.html#cb51-5" tabindex="-1"></a>    <span class="fu">summarize</span>(<span class="st">`</span><span class="at">Total area (Ha)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">sum</span>(Ha)) <span class="sc">%&gt;%</span></span>
+<span id="cb51-6"><a href="VecDat.html#cb51-6" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="st">`</span><span class="at">% of landscape</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">round</span>((<span class="st">`</span><span class="at">Total area (Ha)</span><span class="st">`</span> <span class="sc">/</span> aoi_ha)<span class="sc">*</span><span class="dv">100</span>, <span class="dv">0</span>) ) <span class="sc">%&gt;%</span></span>
+<span id="cb51-7"><a href="VecDat.html#cb51-7" tabindex="-1"></a>    <span class="fu">arrange</span>(<span class="fu">desc</span>(<span class="st">`</span><span class="at">Total area (Ha)</span><span class="st">`</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb51-8"><a href="VecDat.html#cb51-8" tabindex="-1"></a>    knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">caption=</span><span class="st">&quot;Total land area owned by the four entities identified in PAD-US around Unity Environmental University.&quot;</span>, <span class="at">booktabs =</span> <span class="cn">TRUE</span>, <span class="at">longtable=</span><span class="cn">TRUE</span>)</span></code></pre></div>
+<pre><code>## `summarise()` has regrouped the output.
+## ℹ Summaries were computed grouped by Owner and OwnerType.
+## ℹ Output is grouped by Owner.
+## ℹ Use `summarise(.groups = &quot;drop_last&quot;)` to silence this message.
+## ℹ Use `summarise(.by = c(Owner, OwnerType))` for per-operation grouping
+##   (`?dplyr::dplyr_by`) instead.</code></pre>
+<table>
+<caption><span id="tab:owners">Table 2.7: </span>Total land area owned by the four entities identified in PAD-US around Unity Environmental University.</caption>
+<colgroup>
+<col width="34%" />
+<col width="32%" />
+<col width="17%" />
+<col width="15%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th align="left">Owner</th>
+<th align="left">OwnerType</th>
+<th align="right">Total area (Ha)</th>
+<th align="right">% of landscape</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Maine Bureau of Parks and Lands</td>
+<td align="left">State government</td>
+<td align="right">903.5</td>
+<td align="right">9</td>
+</tr>
+<tr class="even">
+<td align="left">Private</td>
+<td align="left">Private ownership</td>
+<td align="right">515.5</td>
+<td align="right">5</td>
+</tr>
+<tr class="odd">
+<td align="left">PVT</td>
+<td align="left">Private ownership</td>
+<td align="right">382.2</td>
+<td align="right">4</td>
+</tr>
+<tr class="even">
+<td align="left">Maine Minor Civil Division</td>
+<td align="left">Local government</td>
+<td align="right">338.3</td>
+<td align="right">3</td>
+</tr>
+<tr class="odd">
+<td align="left">Royal River Conservation Trust</td>
+<td align="left">Non-governmental organizations</td>
+<td align="right">217.2</td>
+<td align="right">2</td>
+</tr>
+<tr class="even">
+<td align="left">UNK</td>
+<td align="left">Unreported in PAD-US</td>
+<td align="right">87.5</td>
+<td align="right">1</td>
+</tr>
+<tr class="odd">
+<td align="left">University of Maine System</td>
+<td align="left">State government</td>
+<td align="right">2.5</td>
+<td align="right">0</td>
+</tr>
+</tbody>
+</table>
+<p>Grouping by Owner prior to summarization shows that most of that state land is assigned to the Maine Bureau of Parks and Lands.
+Because there is just one “owner” in the other classes, Table <a href="VecDat.html#tab:owners">2.7</a> doesn’t look too different from Table <a href="VecDat.html#tab:type">2.6</a>, although we know from Table <a href="VecDat.html#tab:LocalTracts">2.3</a> that the Name attribute adds information to the specifics of the land designated as Maine Minor Civil Divisions.</p>
+<p>Let’s look more specifically at the state lands.
+One might first be curious what the tract owned by the University of Maine System is:</p>
+<div class="sourceCode" id="cb53"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb53-1"><a href="VecDat.html#cb53-1" tabindex="-1"></a>padus_sf <span class="sc">%&gt;%</span></span>
+<span id="cb53-2"><a href="VecDat.html#cb53-2" tabindex="-1"></a>  <span class="fu">tibble</span>() <span class="sc">%&gt;%</span></span>
+<span id="cb53-3"><a href="VecDat.html#cb53-3" tabindex="-1"></a>  <span class="fu">filter</span>(Owner <span class="sc">==</span> <span class="st">&#39;University of Maine System&#39;</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb53-4"><a href="VecDat.html#cb53-4" tabindex="-1"></a>  <span class="fu">select</span>(Name, Ha)</span></code></pre></div>
+<pre><code>## # A tibble: 1 × 2
+##   Name                              Ha
+##   &lt;chr&gt;                          &lt;dbl&gt;
+## 1 University of Maine Foundation   2.5</code></pre>
+<p>Unfortunately this doesn’t provide much insight.
+One can use QGIS to investigate further—is this property identified in OpenStreetMaps?
+Is there anything obvious on the land there?
+Yet again, we are limited in our ability to understand this component of the landscape remotely through the data available to us here; the 2.5 ha of land owned by the University of Maine Foundation in this AOI is a corner of a larger property to the south that appears to simply be forest (Fig. <a href="VecDat.html#fig:UMaineProperty">2.4</a>).</p>
+<p>Before moving on, don’t forget to save the changes you made to your local PAD-US data:</p>
+<div class="sourceCode" id="cb55"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb55-1"><a href="VecDat.html#cb55-1" tabindex="-1"></a><span class="fu">st_write</span>(padus_sf, <span class="st">&#39;./CourseProject.gpkg&#39;</span>, <span class="st">&#39;padus&#39;</span>, <span class="at">append =</span> <span class="cn">FALSE</span>)</span></code></pre></div>
+<div class="figure"><span style="display:block;" id="fig:UMaineProperty"></span>
+<img src="figures/UMaineProperty.png" alt="According to PAD-US, a 2.5 ha corner (yellow triangle) on the edge of the AOI (horizontal purple line) is part of a larger forested tract owned by the University of Maine Foundation." width="68%" />
+<p class="caption">
+Figure 2.4: According to PAD-US, a 2.5 ha corner (yellow triangle) on the edge of the AOI (horizontal purple line) is part of a larger forested tract owned by the University of Maine Foundation.
+</p>
+</div>
+
+</div>
+</div>
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="AaL.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+<a href="raster-data-categorical-and-continuous-vegetation-data.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": false,
+    "facebook": true,
+    "twitter": true,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": "https://github.com/rstudio/bookdown-demo/edit/master/02-VectorData.Rmd",
+    "text": "Edit"
+  },
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": ["SNRM610CourseProject.pdf", "SNRM610CourseProject.epub"],
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "section",
+    "scroll_highlight": true
+  }
+});
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+</body>
+
+</html>
