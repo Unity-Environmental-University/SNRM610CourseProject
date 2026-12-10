@@ -76,7 +76,7 @@ plot(aoi_sf, add = TRUE, lwd = 2)
 ```
 
 ```{r UnityPADUS, echo=FALSE, out.width="75%", fig.cap="PAD-US tracts in the landscape around Unity Environmental University. "}
-knitr::include_graphics('./figures/UnityPADUS.png')
+knitr::include_graphics('./figures/unityPADUS.png')
 ```
 
 ## Summarize land tenure
