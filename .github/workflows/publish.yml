@@ -1,0 +1,61 @@
+# Renders the book (website + PDF) and publishes it to GitHub Pages.
+# Runs on every push to master, so editing an .Rmd file on github.com is
+# enough to update the live site a few minutes later. Pull requests build
+# the book as a check but do not publish. If a build fails, the previous
+# version of the site stays live.
+name: Build and publish book
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    # Same R version the book is written against (see index.Rmd).
+    container: rocker/geospatial:4.6.1
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install R packages and LaTeX
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends default-jdk
+          R CMD javareconf
+          install2.r --error --skipinstalled pacman bookdown tidyterra spatialEco \
+            landscapemetrics osmdata rJava OpenStreetMap FedData rsi tufte
+          Rscript -e 'tinytex::install_tinytex(force = TRUE, dir = "/opt/TinyTeX")'
+          echo /opt/TinyTeX/bin/x86_64-linux >> "$GITHUB_PATH"
+
+      - name: Render book
+        run: |
+          rm -rf docs
+          Rscript -e "bookdown::render_book('index.Rmd', 'bookdown::pdf_book')"
+          Rscript -e "bookdown::render_book('index.Rmd', 'bookdown::gitbook')"
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
